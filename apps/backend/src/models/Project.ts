@@ -5,6 +5,9 @@ const projectSchema = new Schema(
     title: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, trim: true },
     description: { type: String, required: true },
+    // Optional shorter wording for the list cards (Projects page and homepage).
+    cardTitle: { type: String, trim: true },
+    cardSummary: { type: String, trim: true },
     content: { type: String, default: "" },
     categories: { type: [String], default: [], index: true },
     images: { type: [String], default: [] },

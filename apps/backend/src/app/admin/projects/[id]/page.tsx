@@ -17,6 +17,8 @@ export default async function AdminProjectEditPage({ params }: { params: Promise
     _id: string;
     title: string;
     description: string;
+    cardTitle?: string;
+    cardSummary?: string;
     content: string;
     status: string;
     images?: string[];
@@ -42,6 +44,8 @@ export default async function AdminProjectEditPage({ params }: { params: Promise
           categories: item.categories,
           teamMembers: (item.teamMembers ?? []).map(String),
           description: item.description,
+          cardTitle: item.cardTitle,
+          cardSummary: item.cardSummary,
           content: item.content,
           status: item.status,
           image: item.images?.[0],

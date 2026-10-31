@@ -14,6 +14,7 @@ import { HomeHeader } from "./home/HomeHeader";
 import { Marquee } from "./home/Marquee";
 import { NewsSlider } from "./home/NewsSlider";
 import { TeamGrid } from "./home/TeamGrid";
+import { cardSummaryOf, cardTitleOf } from "@/lib/projectCards";
 import { bgSectionStyle, hm, truncate } from "./home/util";
 
 import "./home/home.css";
@@ -278,8 +279,8 @@ export default async function HomePage() {
                     <span className={hm("num")}>P{i + 1}</span>
                     <span className={hm(`pstatus ${PROJECT_STATUS_CLASS[item.status] ?? "status-planned"}`)}>{PROJECT_STATUS_LABEL[item.status] ?? item.status}</span>
                   </div>
-                  <h3>{item.title}</h3>
-                  <p>{truncate(item.description, 110)}</p>
+                  <h3 title={item.title}>{cardTitleOf(item)}</h3>
+                  <p>{cardSummaryOf(item)}</p>
                 </div>
               </Link>
             ))}

@@ -4,6 +4,7 @@ import { listTeamCategories } from "@/lib/teamCategoriesDb";
 import { Book, Partner } from "@/models/catalog";
 import { Lab } from "@/models/Lab";
 import { News } from "@/models/News";
+import { sortProjects } from "@/lib/projectCards";
 import { Project } from "@/models/Project";
 import { Research } from "@/models/Research";
 import { SiteSettings } from "@/models/SiteSettings";
@@ -37,7 +38,7 @@ export type HomepageSettings = {
 };
 
 export type ResearchCard = { title: string; description: string; slug: string };
-export type ProjectCard = { title: string; description: string; slug: string; status: string; image?: string };
+export type ProjectCard = { title: string; description: string; slug: string; status: string; image?: string; cardTitle?: string; cardSummary?: string };
 export type NewsCard = { title: string; summary: string; slug: string; category: string; categories?: string[]; publishedAt?: string; image?: string };
 export type TeamCard = {
   name: string;
@@ -85,9 +86,9 @@ export async function getHomeData(): Promise<HomeData> {
       Research.find({ status: "published" }).sort({ publishedAt: -1, createdAt: -1 }).limit(4).select("title description slug").lean<ResearchCard[]>(),
       Project.find({ publishStatus: { $nin: ["review", "archived"] } })
         .sort({ publishedAt: -1, createdAt: -1 })
-        .limit(4)
-        .select("title description slug status images")
-        .lean<{ title: string; description: string; slug: string; status: string; images?: string[] }[]>(),
+        .limit(24)
+        .select("title description slug status images cardTitle cardSummary publishedAt createdAt")
+        .lean<{ title: string; description: string; slug: string; status: string; images?: string[]; cardTitle?: string; cardSummary?: string; publishedAt?: Date; createdAt?: Date }[]>(),
       // Ranked below (by category seniority, not name) and trimmed to 8 after - a plain
       // .sort().limit(8) here would cut off before rank is even known.
       Team.find({ isActive: true })
@@ -129,7 +130,8 @@ export async function getHomeData(): Promise<HomeData> {
       contact: settings?.contact,
       socialMedia: settings?.socialMedia,
       research,
-      projects: projects.map((p) => ({ title: p.title, description: p.description, slug: p.slug, status: p.status, image: p.images?.[0] })),
+      // Completed first, then ongoing, newest first inside each; the homepage shows the first four.
+      projects: sortProjects(projects).slice(0, 4).map((p) => ({ title: p.title, description: p.description, slug: p.slug, status: p.status, image: p.images?.[0], cardTitle: p.cardTitle, cardSummary: p.cardSummary })),
       news: news.map((n) => ({ title: n.title, summary: n.summary, slug: n.slug, category: n.category, categories: categoriesOf(n), publishedAt: n.publishedAt ? new Date(n.publishedAt).toISOString() : undefined, image: n.images?.[0] })),
       team: rankedTeam.map((t) => ({
         name: t.name,

@@ -26,6 +26,8 @@ type ProjectFormProps = {
     _id: string;
     title: string;
     description: string;
+    cardTitle?: string;
+    cardSummary?: string;
     content: string;
     status: string;
     image?: string;
@@ -96,6 +98,22 @@ export function ProjectForm({
                 onChange={(e) => setDescription(e.target.value)}
               />
             </div>
+            {!forReview && (
+              <>
+                <div className="admin2-field">
+                  <label htmlFor="cardTitle">
+                    Card title <span style={{ fontWeight: 400, color: "#6b7573" }}>(optional, one short line for the list cards)</span>
+                  </label>
+                  <input id="cardTitle" name="cardTitle" type="text" maxLength={60} defaultValue={initial?.cardTitle} placeholder="e.g. NOTAM AI Generator (leave empty to use the title without its version)" />
+                </div>
+                <div className="admin2-field">
+                  <label htmlFor="cardSummary">
+                    Card summary <span style={{ fontWeight: 400, color: "#6b7573" }}>(optional, one or two sentences, up to 160 characters)</span>
+                  </label>
+                  <textarea id="cardSummary" name="cardSummary" rows={2} maxLength={160} defaultValue={initial?.cardSummary} placeholder="Shown on the cards instead of the long short description" />
+                </div>
+              </>
+            )}
           </section>
 
           <section className="admin2-section" style={{ padding: 0 }}>

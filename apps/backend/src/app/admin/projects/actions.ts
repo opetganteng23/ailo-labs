@@ -29,6 +29,8 @@ async function readProject(formData: FormData) {
   return {
     title,
     description,
+    cardTitle: String(formData.get("cardTitle") ?? "").trim().slice(0, 60),
+    cardSummary: String(formData.get("cardSummary") ?? "").trim().slice(0, 160),
     content: sanitizeRichText(String(formData.get("content") ?? ""), { trusted: true, scripts }),
     status: formData.get("status") ?? "planned",
     categories: readCategoryList(formData),
