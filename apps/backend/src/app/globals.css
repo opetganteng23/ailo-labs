@@ -1652,3 +1652,6 @@ a.contrib-item:hover { border-color: var(--teal); border-left-color: var(--teal)
 /* A page written in the editor's HTML mode is a full design, not an article: it spans the whole screen and adapts to it, instead of sitting in the narrow reading column. */
 .rte-bleed { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); }
 body { overflow-x: clip; }
+.hm-projects-grid .hm-pcard h3 { font-size: 18px; margin: 0; }
+.hm-projects-grid .hm-pcard p { font-size: 14.5px; margin: 0; }
+.hm-projects-grid .hm-pcard-body { padding: 22px 22px 26px; }
