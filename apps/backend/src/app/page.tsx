@@ -265,7 +265,7 @@ export default async function HomePage() {
         <div className={hm("wrap")}>
           <SectionHead
             kicker="PROJECTS"
-            title="18+ projects, from research to production."
+            title="From research to production."
             desc="Ongoing collaborations and applied builds that carry our research areas into deployable systems."
             linkHref="/projects"
             linkLabel="View all projects"
@@ -284,12 +284,6 @@ export default async function HomePage() {
                 </div>
               </Link>
             ))}
-            <Link className={hm("pcard-stat")} href="/projects">
-              <div className={hm("ring")} />
-              <span className={hm("big")}>18+</span>
-              <span className={hm("txt")}>active projects across four research tracks</span>
-              <span className={hm("more")}>See all projects</span>
-            </Link>
           </div>
         </div>
       </section>

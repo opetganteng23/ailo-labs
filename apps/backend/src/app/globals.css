@@ -1638,10 +1638,17 @@ a.contrib-item:hover { border-color: var(--teal); border-left-color: var(--teal)
 /* Short description under a detail page title: justified, and the line breaks typed in the admin textarea are kept. */
 .lead-justify { color: #5b6469; font-size: 17px; line-height: 1.75; text-align: justify; text-justify: inter-word; hyphens: auto; white-space: pre-line; overflow-wrap: anywhere; }
 
-/* Project cards: same photo ratio, a one-line title and the same text block height, so a row lines up. */
-.projects-grid { align-items: stretch; }
-.pcard { height: 100%; }
-.pcard-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; flex-shrink: 0; }
-.pcard-body { flex: 1; }
-.pcard h3, .hm-pcard h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 20px; margin: 0; }
-.pcard p, .hm-pcard p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(3 * 1.55em); }
+/* Project cards: same photo ratio, a one-line title and room for the whole summary, so a row lines up. */
+.projects-grid, .hm-projects-grid { align-items: stretch; }
+.hm-projects-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1080px) { .hm-projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hm-projects-grid { grid-template-columns: 1fr; } }
+.pcard, .hm-pcard { height: 100%; }
+.pcard-thumb, .hm-pcard-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; flex-shrink: 0; }
+.pcard-body, .hm-pcard-body { flex: 1; padding: 22px 22px 26px; }
+.pcard h3, .hm-pcard h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 18px; line-height: 1.3; margin: 0; letter-spacing: -0.01em; }
+.pcard p, .hm-pcard p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; line-height: 1.55; margin: 0; }
+
+/* A page written in the editor's HTML mode is a full design, not an article: it spans the whole screen and adapts to it, instead of sitting in the narrow reading column. */
+.rte-bleed { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); }
+body { overflow-x: clip; }

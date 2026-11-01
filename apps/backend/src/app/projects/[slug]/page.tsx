@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           // eslint-disable-next-line @next/next/no-img-element -- arbitrary uploaded image, no static optimization needed
           <img className="detail-thumb" src={item.images[0]} alt={item.title} style={{ borderRadius: 20 }} />
         )}
-        <RichContent className="rte-body" style={{ marginTop: 24, padding: 0 }} html={renderRichText(item.content)} />
+        <RichContent className={isHtmlDocument(item.content) ? "rte-body rte-bleed" : "rte-body"} style={{ marginTop: 24, padding: 0 }} html={renderRichText(item.content)} />
         <ArticleEngagement kind="project" slug={slug} title={item.title} initialCounts={item.reactions ?? {}} />
       </main>
       <ReaderToolbar title={item.title} />
