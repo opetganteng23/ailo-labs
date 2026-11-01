@@ -9,6 +9,7 @@ import { ReaderToolbar } from "@/components/ReaderToolbar";
 import { ArticleEngagement } from "@/components/ArticleEngagement";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Project } from "@/models/Project";
+import { DocAlign } from "@/components/DocAlign";
 import { RichContent } from "@/components/RichContent";
 import { isHtmlDocument, renderRichText } from "@/lib/sanitizeHtml";
 
@@ -56,6 +57,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           // eslint-disable-next-line @next/next/no-img-element -- arbitrary uploaded image, no static optimization needed
           <img className="detail-thumb" src={item.images[0]} alt={item.title} style={{ borderRadius: 20 }} />
         )}
+        {isHtmlDocument(item.content) && <DocAlign />}
         <RichContent className={isHtmlDocument(item.content) ? "rte-body rte-bleed" : "rte-body"} style={{ marginTop: 24, padding: 0 }} html={renderRichText(item.content)} />
         <ArticleEngagement kind="project" slug={slug} title={item.title} initialCounts={item.reactions ?? {}} />
       </main>

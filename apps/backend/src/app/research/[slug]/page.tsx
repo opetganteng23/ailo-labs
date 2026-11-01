@@ -9,6 +9,7 @@ import { ReaderToolbar } from "@/components/ReaderToolbar";
 import { ArticleEngagement } from "@/components/ArticleEngagement";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Research } from "@/models/Research";
+import { DocAlign } from "@/components/DocAlign";
 import { RichContent } from "@/components/RichContent";
 import { isHtmlDocument, renderRichText } from "@/lib/sanitizeHtml";
 
@@ -49,6 +50,7 @@ export default async function ResearchDetailPage({ params }: { params: Promise<{
           // eslint-disable-next-line @next/next/no-img-element -- arbitrary uploaded image, no static optimization needed
           <img className="detail-thumb" src={item.image} alt={item.title} style={{ borderRadius: 20 }} />
         )}
+        {isHtmlDocument(item.content) && <DocAlign />}
         <RichContent className={isHtmlDocument(item.content) ? "rte-body rte-bleed" : "rte-body"} style={{ marginTop: 24, padding: 0 }} html={renderRichText(item.content)} />
         <ArticleEngagement kind="research" slug={slug} title={item.title} initialCounts={item.reactions ?? {}} />
       </main>
