@@ -12,6 +12,8 @@ function catalogSchema() {
       slug: { type: String, required: true, unique: true, trim: true },
       description: { type: String, default: "" },
       content: { type: String, default: "" },
+      /** Services with a designed page (src/site/curated): true shows the editor content instead. */
+      editorLayout: { type: Boolean, default: false },
       image: String,
       link: String,
       /** Services: every category the entry belongs to. */

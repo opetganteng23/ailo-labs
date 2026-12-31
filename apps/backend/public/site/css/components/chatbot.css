@@ -1,0 +1,22 @@
+/* ---------- Robot chatbot ---------- */
+.bot svg{display:block;stroke:none}.bot .hd{fill:#fff;stroke:#00495a;stroke-width:2.6}.bot .ear{fill:var(--orange);stroke:#00495a;stroke-width:2.4}.bot .ant{stroke:#00495a;stroke-width:3.4;stroke-linecap:round;fill:none}
+.bot .bd{fill:#fff;stroke:#00495a;stroke-width:2.6}.bot .nk{stroke:#00495a;stroke-width:9}
+.bot .leg path:first-child{stroke:#00495a;stroke-width:8;fill:none}.bot .ft{fill:var(--orange);stroke:#00495a;stroke-width:2.4;stroke-linejoin:round}
+.bot .arm path{stroke:#00495a;stroke-width:7;stroke-linecap:round;fill:none}.bot .arm circle{fill:var(--orange);stroke:#00495a;stroke-width:2.4}
+.bot .arm.r{transform-origin:61px 66px;animation:wave 5.2s ease-in-out infinite}.bot .arm.l{transform-origin:27px 66px;animation:sway 4.4s ease-in-out infinite}
+.bot .sh path{fill:#00809d;stroke:#00222c;stroke-width:1.6;stroke-linejoin:round}.bot .sh .ok{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round}.bot .sh{animation:guard 2.6s ease-in-out infinite}
+@keyframes wave{0%,56%,to{rotate:0deg}64%,80%{rotate:-15deg}72%,88%{rotate:13deg}}@keyframes sway{50%{rotate:7deg}}@keyframes guard{50%{filter:drop-shadow(0 0 4px #27d3f5)}}
+.bot .gl{stroke:#ffffff8c;stroke-width:2;stroke-linecap:round;fill:none}
+.bot .vis{fill:#00222c}.bot .tip{fill:var(--orange);stroke:#00495a;stroke-width:2;animation:tip 2.2s ease-in-out infinite}
+.bot .eye{fill:#4fe6ff;filter:drop-shadow(0 0 3px #27d3f5);transform-box:fill-box;transform-origin:50% 50%;animation:wink 4.6s infinite}
+@keyframes tip{50%{fill:#ffd1ae;r:4.800px}}@keyframes wink{0%,91%,97%,to{scale:1 1}94%{scale:1 .08}}
+#fab{right:18px;bottom:14px;width:82px;height:108px;border-radius:30px;background:none;box-shadow:none;animation:hover 4.4s ease-in-out infinite}
+#fab::before{content:"";position:absolute;left:18px;right:18px;bottom:-5px;height:9px;border-radius:50%;background:#00222c59;filter:blur(4px);animation:shade 4.4s ease-in-out infinite}
+#fab .bot svg{position:relative;width:82px;height:108px}#fab .eye rect{translate:var(--ex,0) var(--ey,0);transition:translate .15s}
+#fab[aria-expanded=true]{animation:none}@keyframes shade{50%{translate:0 6px;scale:.8;opacity:.6}}
+@keyframes hover{50%{translate:0 -6px}}
+.float{bottom:134px;max-height:calc(100dvh - 210px)}.chat header{padding:14px 18px;background:radial-gradient(circle at 12% 0,#0a7f9a,#00495a 46%,#00303c)}
+.chat header .bot{flex:none}.chat header .bot svg{width:44px;height:58px;margin-block:-3px}
+.log{background:linear-gradient(#eef6f8,#fbf9f6)}.log>div{border-color:transparent;box-shadow:0 6px 16px -12px #00303c80}.asks button{border-color:#c3d0d4}.asks button:hover{border-color:var(--deep)}
+
+@media(max-width:560px){#fab{width:62px;height:82px;right:10px;bottom:10px}#fab .bot svg{width:62px;height:82px}.float{bottom:102px;right:16px}}

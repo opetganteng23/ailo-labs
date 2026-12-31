@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Classic browser scripts of the public site (shared top-level names) and the bundled PDF reader.
+    "public/site/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

@@ -1,0 +1,58 @@
+/* Tambahan di atas desain: bagian yang baru ada setelah halaman tersambung ke CMS dan form asli. */
+html:not(.has-books) :is(#books,a[href="#books"],a[href="/books"]){display:none!important}
+.plain{padding:110px max(5vw,20px) 40px;line-height:1.9}.plain a{text-decoration:underline}
+.oops{display:grid;place-content:center;justify-items:center;gap:14px;min-height:100vh;padding:24px;text-align:center;background:var(--deep);color:#fff}.oops h1{margin:0;font-size:clamp(30px,4vw,46px)}
+.top .under{margin-top:14px;max-width:56ch;color:#dcebee}.top.lost{min-height:calc(100svh - 90px);display:grid;align-items:center}.top.lost .acts{margin-top:24px}
+
+/* Mitra dengan logo putih */
+#partners .dk{padding:6px 10px;border-radius:10px;background:var(--deep)}
+#ways #partners li:has(.dk){mix-blend-mode:normal}
+.allies{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.allies li>*{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px;border:1.5px solid var(--line);border-radius:18px;background:#fff;transition:translate .35s var(--out),box-shadow .35s}
+.allies a:hover{translate:0 -4px;box-shadow:0 22px 40px -26px #00303c8c}
+.allies .logo{display:grid;place-items:center;height:120px;margin-bottom:6px;padding:16px;border-radius:12px}.allies .logo.dk{background:var(--deep)}
+.allies img{max-width:100%;max-height:88px;object-fit:contain}.allies b{font-weight:600;line-height:1.35}.allies .about{font-size:14.5px;line-height:1.5;color:var(--soft)}
+
+/* Beranda */
+.labs .busy::before{background:#ffb27a!important;animation:none}
+.duo.solo{grid-template-columns:minmax(0,1fr)}
+.chat .asks[hidden]{display:none}
+.chat .say{display:flex;gap:8px;padding:12px 16px 16px;background:#fff}.chat .say label{flex:1}.chat .say input{width:100%;min-height:46px;padding:0 14px;border:1.5px solid #7d888c;border-radius:12px;background:#fff;font-size:15px}
+.chat .say .btn{min-height:46px;padding-inline:16px}
+.float{display:flex;flex-direction:column}.float .log{flex:1 1 auto;min-height:120px}.float .asks{padding:12px 16px}
+
+/* Lab */
+#p-dev{width:100%;min-height:44px;margin-top:12px;padding:0 14px;border:0;border-radius:11px;color:var(--ink);font-size:14.5px}#p-dev[hidden]{display:none}#p-dev:disabled{opacity:.8}
+.site-p{width:100%;max-height:230px;margin-bottom:16px;border-radius:14px;object-fit:cover}
+.sites p+p{margin-top:4px}.sites .fac{white-space:pre-line}
+.gear{display:grid;gap:8px;margin:12px 0 6px}.gear li{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 9px;border:0!important;border-radius:12px;background:#fff;font-size:14.5px;line-height:1.35}
+.gear img{width:46px;height:46px;border-radius:9px;object-fit:cover}.gear span{flex:1}.gear b{display:block;font-weight:600}.gear small{display:block;color:var(--soft);font-size:13.5px}
+.gear em{font-style:normal;font-size:13.5px;font-weight:500;color:#8a3b05}.gear .ok{color:#146c43}
+.full{margin-top:14px}
+#c1 .reach span{display:block}
+
+/* Isi dari editor CMS */
+.ahero.plain .wrap{grid-template-columns:minmax(0,1fr)}.ahero.plain h1{max-width:26em}.ahero .sum{margin-top:12px;max-width:68ch;color:#eaf2f4;white-space:pre-line}
+.page.a.nofig{padding-top:40px}.page.after{padding-top:40px;background:var(--paper)}
+.page.after .rail2{position:static;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px}.page.after .a-read>div[hidden]{display:none}.page.after .crew{grid-template-columns:minmax(0,1fr)}
+.react small{margin-left:7px;font-size:13px;opacity:.75}.react small:empty{display:none}.react button:disabled{opacity:.55;cursor:default}
+.text h1{margin:1.2em 0 .5em;font-size:calc(28px*var(--z));line-height:1.25}.text h4{margin-top:1.2em;font-size:calc(17px*var(--z));font-weight:600}
+.text>:is(p,ul,ol,blockquote,table,pre):not(:first-child){margin-top:1.05em}
+.text table{width:100%;border-collapse:collapse;font-size:.92em;display:block;overflow-x:auto}.text :is(th,td){padding:9px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}.text th{background:#e3f1f4;font-weight:600}
+.text :is(th,td,li) p{margin:0;font-size:inherit}
+.text pre{padding:14px 16px;border-radius:12px;background:#06202e;color:#dcebee;font-size:.88em;line-height:1.6;overflow-x:auto}
+.text :not(pre)>code{padding:1px 6px;border-radius:5px;background:#e3f1f4;font-size:.9em}
+.text mark{padding:0 2px;border-radius:3px}
+.text .rte-figure{max-width:100%}.text .rte-figure.align-left{margin-right:auto}.text .rte-figure.align-center{margin-inline:auto}.text .rte-figure.align-right{margin-left:auto}.text .rte-figure figcaption:empty{display:none}
+.text img{max-width:100%;height:auto;border-radius:14px}.text :is(iframe,video){display:block;width:100%;max-width:100%;border:0;border-radius:14px}.text iframe{aspect-ratio:16/9;height:auto}
+
+/* Dokumen HTML dari editor membawa desainnya sendiri dan selebar layar. Gaya situs dikembalikan ke dasar supaya tidak ikut campur. */
+.rte-bleed{line-height:1.7;font-size:15px;overflow-x:clip}
+:where(.rte-bleed) :where(h1,h2,h3,h4,h5,h6){letter-spacing:normal}
+.rte-bleed :where(header,footer,nav,main,section,article,aside,dialog,figure,address){all:revert}
+.rte-bleed :where(ul){list-style:disc}.rte-bleed :where(ol){list-style:decimal}.rte-bleed :where(ul,ol){padding-left:24px}
+.rte-bleed :where(p,ul,ol,blockquote){margin:0 0 12px}.rte-bleed :where(h1){margin:20px 0 10px;font-size:28px;line-height:1.25}.rte-bleed :where(h2){margin:18px 0 8px;font-size:22px;line-height:1.3}.rte-bleed :where(h3){margin:16px 0 6px;font-size:18px;line-height:1.35}
+.rte-bleed :where(img,video,iframe){max-width:100%}
+.rte-bleed .reading{outline:3px solid #f3712166;outline-offset:4px;border-radius:4px}
+@media(max-width:900px){.page.a.nofig{padding-top:24px}}
+.p-nav{flex-wrap:nowrap}.p-dots{flex-wrap:wrap}

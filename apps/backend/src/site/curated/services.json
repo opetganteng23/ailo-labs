@@ -1,0 +1,784 @@
+[
+ {
+  "id": "in-house-training-ailo",
+  "fig": "training",
+  "name": "In House Training AILO",
+  "need": "Melatih tim",
+  "find": "pelatihan workshop bootcamp seminar",
+  "short": "Pelatihan untuk kampus, perusahaan, dan instansi, sesuai kebutuhan organisasi.",
+  "text": "CoE AILO Telkom University menyelenggarakan pelatihan untuk kampus, perusahaan, dan instansi. Materi, jadwal, dan studi kasus mengikuti kebutuhan organisasi Anda, dan dibawakan oleh dosen serta peneliti andal yang berpengalaman di tingkat nasional dan internasional serta memiliki sertifikasi yang diakui.",
+  "head": "Pelatihan yang disusun khusus untuk tim Anda.",
+  "cta": "Ajukan pelatihan",
+  "facts": [
+   [
+    "Program",
+    "Academic dan Professional"
+   ],
+   [
+    "Lokasi",
+    "Kantor Anda, kampus, atau daring"
+   ],
+   [
+    "Durasi",
+    "Dari 2 jam hingga 4 minggu"
+   ],
+   [
+    "Peserta",
+    "Satu instansi, satu kelas"
+   ],
+   [
+    "Luaran",
+    "Draf paper, proposal, atau purwarupa"
+   ]
+  ],
+  "groups": [
+   {
+    "name": "Academic",
+    "text": "Untuk dosen, peneliti, mahasiswa pascasarjana, dan unit penelitian di lembaga atau perusahaan.",
+    "out": [
+     "Contoh luaran",
+     "Setiap peserta pulang dengan draf artikel atau draf proposal hibah."
+    ],
+    "items": [
+     [
+      "Penulisan paper ilmiah",
+      "Dari menyusun ide dan struktur hingga naskah siap kirim."
+     ],
+     [
+      "Publikasi jurnal bereputasi",
+      "Memilih jurnal, memahami proses review, dan menjawab komentar reviewer."
+     ],
+     [
+      "Proposal hibah",
+      "Proposal penelitian dan pengabdian masyarakat, lengkap dengan anggaran dan luaran."
+     ],
+     [
+      "Metodologi dan analisis data",
+      "Merancang penelitian yang kuat dan mengolah datanya dengan benar."
+     ],
+     [
+      "AI untuk riset",
+      "Memakai perangkat AI secara produktif dan etis dalam penelitian dan penulisan."
+     ],
+     [
+      "Topik pilihan Anda",
+      "Sampaikan kebutuhan akademik Anda, dan kami susunkan kurikulumnya."
+     ]
+    ]
+   },
+   {
+    "name": "Professional",
+    "text": "Untuk perusahaan, BUMN, instansi pemerintah, sekolah, dan organisasi yang ingin meningkatkan kemampuan timnya.",
+    "out": [
+     "Contoh luaran",
+     "Tim menghasilkan purwarupa atau rencana penerapan di unit kerjanya."
+    ],
+    "items": [
+     [
+      "Artificial Intelligence",
+      "AI literacy, AI generatif untuk produktivitas kerja, prompt engineering, pembuatan asisten AI."
+     ],
+     [
+      "Machine Learning",
+      "Python, analisis data, pemodelan prediktif, deep learning."
+     ],
+     [
+      "Cyber Security",
+      "Security awareness, keamanan jaringan dan sistem, pengujian keamanan, pelindungan data pribadi."
+     ],
+     [
+      "Komunikasi",
+      "Public speaking, presentasi, komunikasi bisnis, dan negosiasi."
+     ],
+     [
+      "Bahasa",
+      "Bahasa Inggris profesional dan penulisan dokumen resmi."
+     ],
+     [
+      "Manajemen Bisnis",
+      "Transformasi digital, manajemen proyek, dan keputusan berbasis data."
+     ]
+    ]
+   }
+  ],
+  "forms": [
+   "Bentuk pelatihan",
+   [
+    [
+     "2–4 jam",
+     "Seminar atau executive briefing",
+     "Pengenalan dan wawasan untuk pimpinan."
+    ],
+    [
+     "1–3 hari",
+     "Workshop praktik",
+     "Pelatihan langsung dengan latihan terbimbing."
+    ],
+    [
+     "1–4 minggu",
+     "Bootcamp",
+     "Pendalaman keterampilan untuk tim."
+    ],
+    [
+     "Fleksibel",
+     "Pelatihan dan pendampingan",
+     "Dilanjutkan pendampingan sampai tim menghasilkan paper, proposal, atau purwarupa."
+    ]
+   ]
+  ],
+  "why": [
+   "Mengapa in house training",
+   [
+    [
+     "Materi tepat sasaran",
+     "Kurikulum disusun dari kebutuhan Anda, sesuai bidang kerja dan tingkat kemampuan peserta."
+    ],
+    [
+     "Langsung bisa diterapkan",
+     "Latihan memakai kasus dan data dari lingkungan kerja peserta."
+    ],
+    [
+     "Hemat biaya dan waktu",
+     "Satu tim belajar bersama di satu tempat, tanpa biaya perjalanan untuk tiap peserta."
+    ],
+    [
+     "Pemahaman yang seragam",
+     "Semua peserta menerima materi dan standar yang sama."
+    ],
+    [
+     "Hasil terukur",
+     "Pre-test, post-test, dan luaran nyata di akhir pelatihan."
+    ],
+    [
+     "Pengajar yang juga praktisi",
+     "Dosen dan peneliti AI yang menulis, meneliti, dan mengerjakan proyek bersama industri."
+    ]
+   ]
+  ],
+  "steps": [
+   [
+    "Hubungi kami",
+    "Sampaikan kebutuhan pelatihan melalui email atau WhatsApp."
+   ],
+   [
+    "Diskusi kebutuhan",
+    "Kami membahas tujuan, profil peserta, dan hasil yang diharapkan."
+   ],
+   [
+    "Proposal dan penawaran",
+    "Anda menerima silabus, jadwal, profil pengajar, dan rincian biaya."
+   ],
+   [
+    "Kesepakatan",
+    "Kerja sama dituangkan dalam dokumen resmi kedua pihak."
+   ],
+   [
+    "Pelaksanaan",
+    "Pelatihan berjalan di lokasi dan format yang disepakati."
+   ],
+   [
+    "Evaluasi dan tindak lanjut",
+    "Laporan, sertifikat, dan peluang kerja sama lanjutan."
+   ]
+  ],
+  "end": [
+   "Siap meningkatkan kemampuan tim Anda?",
+   "Ceritakan kebutuhan Anda, dan tim kami akan menyusunkan program yang sesuai."
+  ]
+ },
+ {
+  "id": "digital-innovation-technology-development",
+  "fig": "digital",
+  "name": "Digital Innovation & Technology Development",
+  "need": "Membangun sistem",
+  "find": "aplikasi web mobile chatbot dashboard pengembangan",
+  "short": "AI, aplikasi, data analytics, automation, hingga digital transformation.",
+  "text": "Mengembangkan solusi teknologi digital yang inovatif, adaptif, dan sesuai kebutuhan organisasi (mulai dari AI, aplikasi, data analytics, automation, hingga digital transformation) untuk menciptakan proses yang lebih efektif dan berdampak.",
+  "head": "Solusi digital yang dibangun untuk organisasi Anda.",
+  "cta": "Ajukan proyek",
+  "facts": [
+   [
+    "Layanan",
+    "Solusi AI dan data, sistem dan aplikasi digital"
+   ],
+   [
+    "Mitra",
+    "Perusahaan, instansi, dan kampus"
+   ],
+   [
+    "Skala",
+    "Dari purwarupa hingga sistem penuh"
+   ],
+   [
+    "Tahap",
+    "Dari kajian hingga serah terima"
+   ],
+   [
+    "Luaran",
+    "Sistem, dokumentasi, dan alih pengetahuan"
+   ]
+  ],
+  "groups": [
+   {
+    "name": "Solusi AI dan Data",
+    "text": "Untuk organisasi yang ingin memanfaatkan data dan kecerdasan artifisial dalam keputusan dan operasionalnya.",
+    "out": [
+     "Contoh proyek",
+     "Aplikasi optimasi economic dispatch energi untuk PT PLN (2022)."
+    ],
+    "items": [
+     [
+      "AI dan machine learning",
+      "Model dan aplikasi AI yang dilatih dengan data serta kebutuhan organisasi Anda."
+     ],
+     [
+      "Computer vision",
+      "Klasifikasi gambar, deteksi objek, dan inspeksi visual otomatis."
+     ],
+     [
+      "Asisten AI dan chatbot",
+      "Asisten berbasis bahasa alami yang menjawab dari dokumen dan data internal."
+     ],
+     [
+      "Analitik data dan dashboard",
+      "Pengolahan data dan dashboard untuk memantau kinerja serta mendukung keputusan."
+     ],
+     [
+      "Prediksi dan peramalan",
+      "Model untuk memperkirakan permintaan, risiko, dan tren."
+     ],
+     [
+      "Optimasi",
+      "Penjadwalan, rute, dan alokasi sumber daya dengan algoritma optimasi."
+     ]
+    ]
+   },
+   {
+    "name": "Sistem dan Aplikasi Digital",
+    "text": "Untuk organisasi yang membutuhkan aplikasi atau sistem baru, atau ingin memperbaiki yang sudah ada.",
+    "out": [
+     "Contoh luaran",
+     "Aplikasi siap pakai, kode sumber, dokumentasi, dan pelatihan pengguna."
+    ],
+    "items": [
+     [
+      "Aplikasi web",
+      "Portal, layanan daring, dan aplikasi internal berbasis web."
+     ],
+     [
+      "Aplikasi mobile",
+      "Aplikasi Android dan iOS untuk pelanggan atau tim lapangan."
+     ],
+     [
+      "Sistem informasi",
+      "Sistem untuk mengelola proses dan data organisasi."
+     ],
+     [
+      "Integrasi dan otomasi",
+      "Menghubungkan sistem yang sudah ada dan mengotomasi pekerjaan berulang."
+     ],
+     [
+      "Keamanan siber",
+      "Pengujian keamanan dan penguatan sistem yang sudah berjalan."
+     ],
+     [
+      "Kebutuhan khusus Anda",
+      "Sampaikan masalahnya, dan kami rancang solusi yang sesuai."
+     ]
+    ]
+   }
+  ],
+  "forms": [
+   "Bentuk kerja sama",
+   [
+    [
+     "Kajian",
+     "Konsultasi dan studi kelayakan",
+     "Menilai masalah, data, dan pilihan solusi sebelum membangun."
+    ],
+    [
+     "Purwarupa",
+     "Proof of concept",
+     "Versi awal untuk membuktikan bahwa solusinya bekerja."
+    ],
+    [
+     "Sistem penuh",
+     "Pengembangan menyeluruh",
+     "Dari rancangan hingga sistem siap dipakai."
+    ],
+    [
+     "Riset bersama",
+     "Penelitian kolaboratif",
+     "Riset dan pengembangan bersama untuk masalah yang belum ada solusinya."
+    ]
+   ]
+  ],
+  "why": [
+   "Mengapa bersama AILO",
+   [
+    [
+     "Berbasis riset",
+     "Solusi dibangun dari metode yang kami teliti dan publikasikan sendiri."
+    ],
+    [
+     "Disesuaikan dengan Anda",
+     "Dirancang dari masalah, data, dan proses kerja organisasi Anda."
+    ],
+    [
+     "Tim ahli",
+     "Dosen, peneliti, dan pengembang dengan pengalaman nasional dan internasional."
+    ],
+    [
+     "Bertahap dan transparan",
+     "Demo dan laporan kemajuan di setiap tahap pengerjaan."
+    ],
+    [
+     "Alih pengetahuan",
+     "Tim Anda dilatih agar mampu mengoperasikan dan mengembangkan hasilnya."
+    ],
+    [
+     "Dukungan lanjutan",
+     "Pendampingan setelah serah terima sesuai kesepakatan."
+    ]
+   ]
+  ],
+  "steps": [
+   [
+    "Hubungi kami",
+    "Ceritakan masalah atau kebutuhan Anda melalui email atau WhatsApp."
+   ],
+   [
+    "Analisis kebutuhan",
+    "Kami mempelajari proses, data, dan target yang ingin dicapai."
+   ],
+   [
+    "Proposal dan penawaran",
+    "Anda menerima ruang lingkup, rancangan solusi, jadwal, dan biaya."
+   ],
+   [
+    "Kesepakatan",
+    "Kerja sama dituangkan dalam kontrak resmi kedua pihak."
+   ],
+   [
+    "Pengembangan bertahap",
+    "Sistem dibangun dan diuji per tahap, dengan demo berkala."
+   ],
+   [
+    "Serah terima dan dukungan",
+    "Sistem, dokumentasi, dan pelatihan pengguna diserahkan kepada tim Anda."
+   ]
+  ],
+  "end": [
+   "Punya masalah yang ingin diselesaikan dengan teknologi?",
+   "Ceritakan kebutuhan Anda, dan tim kami akan mengusulkan solusi serta rencana kerjanya."
+  ]
+ },
+ {
+  "id": "expertise-talent-provision",
+  "fig": "talent",
+  "name": "Expertise & Talent Provision",
+  "need": "Mencari tenaga ahli",
+  "find": "talenta narasumber konsultan magang",
+  "short": "Tenaga ahli dan talenta di bidang AI serta teknologi digital.",
+  "text": "CoE AILO Telkom University menyediakan tenaga ahli dan talenta di bidang AI serta teknologi digital untuk perusahaan, instansi, dan kampus. Anda bekerja langsung dengan dosen serta peneliti andal yang berpengalaman di tingkat nasional dan internasional serta memiliki sertifikasi yang diakui.",
+  "head": "Tenaga ahli dan talenta digital untuk organisasi Anda.",
+  "cta": "Ajukan kebutuhan",
+  "facts": [
+   [
+    "Layanan",
+    "Tenaga ahli dan talenta digital"
+   ],
+   [
+    "Bidang",
+    "AI, data, keamanan siber, perangkat lunak"
+   ],
+   [
+    "Mitra",
+    "Perusahaan, instansi, dan kampus"
+   ],
+   [
+    "Penugasan",
+    "Per kegiatan, per proyek, atau berkala"
+   ],
+   [
+    "Lokasi",
+    "Di tempat Anda, daring, atau hibrida"
+   ]
+  ],
+  "groups": [
+   {
+    "name": "Expertise",
+    "text": "Dosen dan peneliti CoE AILO yang hadir sebagai ahli di kegiatan, proyek, atau organisasi Anda.",
+    "out": [
+     "Contoh penugasan",
+     "Narasumber seminar AI, penasihat peta jalan AI, atau reviewer proposal riset."
+    ],
+    "items": [
+     [
+      "Narasumber dan pembicara",
+      "Untuk seminar, kuliah umum, workshop, dan forum pimpinan."
+     ],
+     [
+      "Konsultan teknologi",
+      "Pendampingan strategi, peta jalan, dan keputusan teknologi organisasi."
+     ],
+     [
+      "Tenaga ahli proyek",
+      "Ahli yang bergabung dalam tim proyek Anda selama diperlukan."
+     ],
+     [
+      "Reviewer dan penilai",
+      "Penilaian proposal, naskah ilmiah, produk, dan hasil pekerjaan teknis."
+     ],
+     [
+      "Juri dan asesor",
+      "Untuk kompetisi, seleksi, dan uji kompetensi."
+     ],
+     [
+      "Mentor dan pembimbing",
+      "Pembimbingan untuk tim riset, tim produk, dan startup."
+     ]
+    ]
+   },
+   {
+    "name": "Talent",
+    "text": "Talenta digital dari lingkungan riset CoE AILO yang siap memperkuat tim Anda.",
+    "out": [
+     "Contoh penugasan",
+     "Tim data untuk satu proyek, atau mahasiswa magang selama satu semester."
+    ],
+    "items": [
+     [
+      "AI dan machine learning engineer",
+      "Membangun, melatih, dan menerapkan model AI."
+     ],
+     [
+      "Data scientist dan analis data",
+      "Mengolah data menjadi wawasan, laporan, dan dashboard."
+     ],
+     [
+      "Pengembang perangkat lunak",
+      "Pengembang aplikasi web dan mobile."
+     ],
+     [
+      "Asisten peneliti",
+      "Mendukung pengumpulan data, eksperimen, dan penulisan laporan riset."
+     ],
+     [
+      "Mahasiswa magang",
+      "Mahasiswa terpilih yang dibimbing dosen selama masa magang."
+     ],
+     [
+      "Tim khusus untuk Anda",
+      "Tim gabungan ahli dan talenta yang dibentuk sesuai kebutuhan proyek."
+     ]
+    ]
+   }
+  ],
+  "forms": [
+   "Bentuk penugasan",
+   [
+    [
+     "Per kegiatan",
+     "Satu acara atau sesi",
+     "Narasumber, juri, atau reviewer untuk satu kegiatan."
+    ],
+    [
+     "Per proyek",
+     "Selama proyek berjalan",
+     "Tenaga ahli atau talenta yang bergabung sampai proyek selesai."
+    ],
+    [
+     "Berkala",
+     "Pendampingan rutin",
+     "Konsultan atau penasihat dengan jadwal pertemuan tetap."
+    ],
+    [
+     "Magang",
+     "Program magang",
+     "Mahasiswa terpilih yang ditempatkan di organisasi Anda."
+    ]
+   ]
+  ],
+  "why": [
+   "Mengapa bersama AILO",
+   [
+    [
+     "Keahlian teruji",
+     "Ahli kami aktif meneliti, memublikasikan karya, dan mengerjakan proyek bersama industri."
+    ],
+    [
+     "Pengalaman luas",
+     "Berpengalaman di tingkat nasional dan internasional."
+    ],
+    [
+     "Bersertifikasi",
+     "Kompetensi didukung sertifikasi yang diakui."
+    ],
+    [
+     "Talenta terkurasi",
+     "Talenta dipilih, dilatih, dan dibimbing langsung oleh dosen."
+    ],
+    [
+     "Penugasan fleksibel",
+     "Durasi, lokasi, dan bentuk kerja mengikuti kebutuhan Anda."
+    ],
+    [
+     "Didukung ekosistem kampus",
+     "Setiap penugasan terhubung dengan laboratorium dan riset Telkom University."
+    ]
+   ]
+  ],
+  "steps": [
+   [
+    "Hubungi kami",
+    "Sampaikan kebutuhan Anda melalui email atau WhatsApp."
+   ],
+   [
+    "Pemetaan kebutuhan",
+    "Kami memastikan keahlian, durasi, dan bentuk penugasan yang diperlukan."
+   ],
+   [
+    "Usulan profil",
+    "Anda menerima profil ahli atau talenta yang sesuai, beserta penawaran."
+   ],
+   [
+    "Kesepakatan",
+    "Kerja sama dituangkan dalam dokumen resmi kedua pihak."
+   ],
+   [
+    "Penugasan berjalan",
+    "Ahli atau talenta mulai bekerja sesuai jadwal yang disepakati."
+   ],
+   [
+    "Evaluasi dan tindak lanjut",
+    "Hasil penugasan dievaluasi, dan kerja sama dapat dilanjutkan."
+   ]
+  ],
+  "end": [
+   "Butuh ahli atau talenta digital untuk tim Anda?",
+   "Ceritakan kebutuhan Anda, dan kami akan mengusulkan profil yang sesuai."
+  ]
+ },
+ {
+  "id": "technology-maturity-assessment",
+  "fig": "maturity",
+  "name": "Technology Maturity Assessment",
+  "need": "Mengukur kesiapan",
+  "find": "asesmen penetration testing pentest keamanan siber audit",
+  "short": "Penilaian kematangan AI dan keamanan siber, termasuk penetration testing.",
+  "text": "CoE AILO Telkom University menilai tingkat kematangan AI dan keamanan siber organisasi Anda, serta menguji ketahanan sistem melalui penetration testing. Asesmen dilakukan oleh dosen serta peneliti andal yang berpengalaman di tingkat nasional dan internasional serta memiliki sertifikasi yang diakui.",
+  "head": "Ukur kesiapan AI dan keamanan siber organisasi Anda.",
+  "cta": "Ajukan asesmen",
+  "facts": [
+   [
+    "Layanan",
+    "AI maturity, cyber security maturity, dan pentesting"
+   ],
+   [
+    "Mitra",
+    "Perusahaan, instansi, dan kampus"
+   ],
+   [
+    "Metode",
+    "Wawancara, telaah dokumen, dan pengujian teknis"
+   ],
+   [
+    "Kerahasiaan",
+    "Dilindungi perjanjian kerahasiaan"
+   ],
+   [
+    "Luaran",
+    "Skor kematangan, temuan, dan peta jalan"
+   ]
+  ],
+  "groups": [
+   {
+    "name": "AI Maturity Assessment",
+    "text": "Menilai kesiapan organisasi Anda dalam mengadopsi dan memanfaatkan AI, pada enam dimensi.",
+    "out": [
+     "Luaran",
+     "Tingkat kematangan per dimensi, analisis kesenjangan, dan peta jalan AI."
+    ],
+    "items": [
+     [
+      "Strategi dan kepemimpinan",
+      "Arah, komitmen pimpinan, dan rencana pemanfaatan AI."
+     ],
+     [
+      "Data",
+      "Ketersediaan, kualitas, dan pengelolaan data untuk AI."
+     ],
+     [
+      "Teknologi dan infrastruktur",
+      "Kesiapan platform, perangkat, dan arsitektur pendukung."
+     ],
+     [
+      "SDM dan kompetensi",
+      "Kemampuan tim, kebutuhan pelatihan, dan budaya kerja berbasis data."
+     ],
+     [
+      "Tata kelola dan etika",
+      "Kebijakan, pengelolaan risiko, dan penggunaan AI yang bertanggung jawab."
+     ],
+     [
+      "Penerapan dan dampak",
+      "Kasus penggunaan yang sudah berjalan dan nilai yang dihasilkan."
+     ]
+    ]
+   },
+   {
+    "name": "Cyber Security Maturity",
+    "text": "Menilai kematangan keamanan siber organisasi Anda, dengan acuan kerangka yang diakui seperti NIST CSF dan ISO/IEC 27001.",
+    "out": [
+     "Luaran",
+     "Tingkat kematangan per domain, daftar kesenjangan, dan prioritas perbaikan."
+    ],
+    "items": [
+     [
+      "Tata kelola dan kebijakan",
+      "Struktur, peran, dan kebijakan keamanan informasi."
+     ],
+     [
+      "Manajemen risiko",
+      "Cara organisasi mengenali, menilai, dan menangani risiko siber."
+     ],
+     [
+      "Perlindungan aset dan data",
+      "Kontrol akses, pengamanan sistem, dan pelindungan data pribadi."
+     ],
+     [
+      "Deteksi dan pemantauan",
+      "Kemampuan mengenali ancaman dan kejadian mencurigakan."
+     ],
+     [
+      "Respons dan pemulihan",
+      "Kesiapan menangani insiden dan memulihkan layanan."
+     ],
+     [
+      "Kesadaran keamanan",
+      "Pemahaman dan perilaku aman seluruh karyawan."
+     ]
+    ]
+   },
+   {
+    "name": "Penetration Testing",
+    "text": "Menguji sistem Anda dengan cara kerja penyerang, secara resmi dan terkendali, untuk menemukan celah sebelum disalahgunakan.",
+    "out": [
+     "Luaran",
+     "Laporan temuan dengan tingkat risiko, bukti, dan rekomendasi perbaikan."
+    ],
+    "items": [
+     [
+      "Aplikasi web",
+      "Pengujian portal, layanan daring, dan aplikasi internal."
+     ],
+     [
+      "Aplikasi mobile",
+      "Pengujian aplikasi Android dan iOS beserta layanan di belakangnya."
+     ],
+     [
+      "Jaringan dan infrastruktur",
+      "Pengujian server, perangkat jaringan, dan konfigurasinya."
+     ],
+     [
+      "API dan layanan cloud",
+      "Pengujian antarmuka layanan dan konfigurasi cloud."
+     ],
+     [
+      "Social engineering",
+      "Simulasi phishing untuk mengukur kewaspadaan karyawan."
+     ],
+     [
+      "Uji ulang",
+      "Pemeriksaan kembali setelah perbaikan dilakukan."
+     ]
+    ]
+   }
+  ],
+  "forms": [
+   "Bentuk layanan",
+   [
+    [
+     "Cepat",
+     "Asesmen awal",
+     "Gambaran singkat posisi organisasi Anda saat ini."
+    ],
+    [
+     "Menyeluruh",
+     "Asesmen lengkap",
+     "Penilaian semua dimensi, dilengkapi peta jalan."
+    ],
+    [
+     "Pentest",
+     "Pengujian teknis",
+     "Pengujian keamanan pada sistem yang disepakati."
+    ],
+    [
+     "Berkala",
+     "Asesmen ulang",
+     "Penilaian rutin untuk memantau kemajuan."
+    ]
+   ]
+  ],
+  "why": [
+   "Mengapa bersama AILO",
+   [
+    [
+     "Penilai independen",
+     "Penilaian dari pihak kampus yang tidak menjual produk tertentu."
+    ],
+    [
+     "Berbasis kerangka yang diakui",
+     "Hasil dapat dibandingkan dan dipertanggungjawabkan."
+    ],
+    [
+     "Tim ahli bersertifikasi",
+     "Dosen dan peneliti dengan pengalaman nasional dan internasional."
+    ],
+    [
+     "Rekomendasi berprioritas",
+     "Setiap temuan disertai langkah perbaikan dan urutan pengerjaannya."
+    ],
+    [
+     "Kerahasiaan terjaga",
+     "Data dan temuan dilindungi perjanjian kerahasiaan."
+    ],
+    [
+     "Pendampingan lanjutan",
+     "Hasil asesmen dapat dilanjutkan dengan pelatihan atau proyek pengembangan."
+    ]
+   ]
+  ],
+  "steps": [
+   [
+    "Hubungi kami",
+    "Sampaikan kebutuhan Anda melalui email atau WhatsApp."
+   ],
+   [
+    "Penentuan ruang lingkup",
+    "Kami menyepakati unit, sistem, dan dimensi yang akan dinilai atau diuji."
+   ],
+   [
+    "Kesepakatan dan izin",
+    "Kontrak, perjanjian kerahasiaan, dan izin tertulis untuk pengujian."
+   ],
+   [
+    "Pengumpulan data dan pengujian",
+    "Wawancara, telaah dokumen, dan pengujian teknis sesuai ruang lingkup."
+   ],
+   [
+    "Laporan dan pemaparan",
+    "Hasil dan rekomendasi dipaparkan kepada pimpinan dan tim Anda."
+   ],
+   [
+    "Tindak lanjut",
+    "Pendampingan perbaikan, uji ulang, atau asesmen berikutnya."
+   ]
+  ],
+  "end": [
+   "Seberapa siap organisasi Anda?",
+   "Ceritakan kebutuhan Anda, dan kami akan mengusulkan ruang lingkup asesmen yang sesuai."
+  ]
+ }
+]

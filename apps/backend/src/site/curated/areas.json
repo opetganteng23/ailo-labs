@@ -1,0 +1,103 @@
+[
+ {
+  "slug": "artificial-intelligence",
+  "name": "Artificial Intelligence",
+  "lead": "indra-aulia-s-ti-m-kom",
+  "lede": "Riset AI dari tingkat fundamental hingga terapan yang aman, akuntabel, adil, dan dapat dijelaskan, berlandaskan kerangka SAFE AI.",
+  "intro": "Bidang ini mengembangkan metodologi dan instrumen SAFE AI (Secure/Sustainable, Accurate/Accountable, Fast/Fair, Explainable/Ethical) sebagai fondasi seluruh riset CoE AILO.",
+  "focus": [
+   "Metodologi dan tata kelola SAFE AI",
+   "Explainable dan trustworthy AI",
+   "Pemrosesan bahasa alami serta LLM/RAG untuk Bahasa Indonesia",
+   "Pengukuran kematangan AI"
+  ],
+  "way": [
+   "Menjadikan SAFE AI kerangka rujukan untuk mengembangkan dan menilai sistem AI yang aman, akuntabel, adil, dan dapat dijelaskan.",
+   "Mengembangkan metodologi dan instrumen ukur seperti indeks kematangan AI, melakukan riset fundamental pada explainable AI dan model bahasa untuk Bahasa Indonesia, lalu menerapkannya di kampus dan korporasi.",
+   "Publikasi bereputasi, kontribusi pada standar dan kebijakan AI, serta organisasi yang lebih siap mengadopsi AI secara bertanggung jawab."
+  ],
+  "road": [
+   [
+    "2025–26",
+    "Rujukan nasional SAFE AI."
+   ],
+   null,
+   [
+    "2029",
+    "Pusat rujukan SAFE AI regional ASEAN.",
+    "40 publikasi Q1/Q2"
+   ],
+   [
+    "2032",
+    "Pusat unggulan global SAFE AI."
+   ]
+  ]
+ },
+ {
+  "slug": "applied-machine-learning",
+  "name": "Applied Machine Learning",
+  "lead": "prof-ir-agus-pratondo-s-t-m-t-ph-d",
+  "lede": "Mengubah model machine learning menjadi solusi siap pakai bagi industri, layanan publik, dan pendidikan bersama mitra.",
+  "intro": "Bidang ini menjembatani riset dan penerapan. Model dikembangkan, divalidasi bersama mitra, lalu didorong menjadi prototipe ber-TRL tinggi yang siap dilisensikan.",
+  "focus": [
+   "Optimisasi dan reinforcement learning untuk pengambilan keputusan",
+   "Computer vision untuk inspeksi infrastruktur",
+   "AI generatif untuk dokumen operasional",
+   "AI untuk pendidikan"
+  ],
+  "way": [
+   "Mengubah hasil riset machine learning menjadi solusi yang benar-benar dipakai mitra di industri, layanan publik, dan pendidikan.",
+   "Berangkat dari kebutuhan nyata mitra (problem statement dan use case), membangun dan memvalidasi model melalui pilot project, lalu meningkatkan kesiapan teknologinya hingga TRL tinggi.",
+   "Prototipe yang siap dilisensikan, spin-off teknologi, dan adopsi berkelanjutan oleh mitra."
+  ],
+  "road": [
+   null,
+   [
+    "2027",
+    "Komersialisasi riset dan spin-off teknologi."
+   ],
+   [
+    "2029",
+    "Prototipe siap lisensi bersama mitra.",
+    "5 prototipe TRL 5–6"
+   ],
+   [
+    "2032",
+    "Transformasi industri berbasis AI di tingkat regional dan global."
+   ]
+  ]
+ },
+ {
+  "slug": "cyber-security-quantum-safe",
+  "name": "Cyber Security & Quantum-Safe",
+  "lead": "prof-ir-ari-moesriami-barmawi-ph-d",
+  "lede": "Mengamankan sistem AI dan menyiapkan migrasi kriptografi tahan-kuantum untuk infrastruktur kritis dan sektor strategis.",
+  "intro": "Bidang ini memastikan sistem AI tidak hanya cerdas, tetapi juga aman, berdaulat, dan siap menghadapi ancaman era komputasi kuantum.",
+  "focus": [
+   "Keamanan dan kedaulatan data pada sistem AI",
+   "Kriptografi pascakuantum (Post-Quantum Cryptography/PQC) dan hibrida",
+   "Kesiapan ekosistem quantum-safe"
+  ],
+  "way": [
+   "Membangun sistem AI yang tahan serangan dan menjaga kedaulatan data, sekaligus menyiapkan transisi ke kriptografi tahan-kuantum sebelum ancaman komputasi kuantum menjadi nyata.",
+   "Mengkaji risiko keamanan di sepanjang siklus hidup sistem AI, merancang dan menguji skema kriptografi pascakuantum (PQC) dan hibrida, lalu memvalidasinya bersama mitra pada sistem nyata.",
+   "Infrastruktur kritis dan sektor strategis yang siap bermigrasi ke standar quantum-safe, serta masukan bagi kebijakan dan standar keamanan AI nasional."
+  ],
+  "road": [
+   [
+    "2026",
+    "Rekognisi riset dan kesiapan quantum-safe di forum nasional."
+   ],
+   null,
+   [
+    "2029",
+    "Migrasi kriptografi hibrida pada sistem mitra strategis.",
+    "8 publikasi quantum-safe"
+   ],
+   [
+    "2032",
+    "Keamanan quantum-safe untuk infrastruktur kritis."
+   ]
+  ]
+ }
+]

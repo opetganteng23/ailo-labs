@@ -20,7 +20,13 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked / 
 
 ## Standing decisions (from the user)
 
-- Colours follow the logo palette (teal #00809D, orange #F37121); font Poppins everywhere; no "→"/"←" arrow glyphs.
+- Colours follow the logo palette (teal #00809D, orange #F37121); font Poppins everywhere; no "→"/"←" arrow glyphs in text (the redesign draws its arrows as CSS/SVG shapes).
 - Only lecturers (role `dosen`) and admins have accounts. Members have no login; lab bookings use the member card number.
-- Interior public pages: header = logo + Back button only (homepage keeps the full nav).
+- Public pages follow the 31 Dec 2026 redesign: every page has the full nav (this replaced the logo + Back header).
 - Lecturer submissions (research, projects, news, profile) always go through admin review.
+
+## Where the design lives
+
+- Public site: `apps/backend/src/app/(site)` (routes), `src/site` (markup, CMS loaders, designed content in `curated/`), `public/site/css` and `public/site/js` (plain CSS and classic scripts, no bundler). Page data reaches the scripts as globals from `Shell`.
+- Admin, lecturer and sign-in pages: `src/app/(app)`; the look is in `console.css` on top of `globals.css`.
+- Four projects and the services with a designed page show `src/site/curated/*.json` instead of their editor content, until "Show the content below on the public page" is ticked in the admin.

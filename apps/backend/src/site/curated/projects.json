@@ -1,0 +1,1182 @@
+{
+ "notam-ai-generator": {
+  "title": "NOTAM AI Generator",
+  "date": "28 July 2025",
+  "tint": "#0a3a5e",
+  "by": "CoE AILO Telkom University bersama AirNav Indonesia",
+  "lede": "Petugas menulis kondisi bandara dengan bahasa sehari-hari, AI menyusun draf NOTAM berformat ICAO, dan personel AirNav yang memutuskan.",
+  "badges": [
+   "Beroperasi di AirNav Indonesia",
+   "IEEE ICCAI 2025",
+   "Hak cipta No. 001231164",
+   "Dipamerkan di USTDA RTM, AS 2026"
+  ],
+  "facts": [
+   [
+    "900",
+    "pasangan data NOTAM Indonesia"
+   ],
+   [
+    "50+",
+    "personel AirNav menyusun dataset"
+   ],
+   [
+    "<30 dtk",
+    "dari teks bebas ke draf NOTAM"
+   ],
+   [
+    "4 peran",
+    "review sebelum NOTAM sesuai"
+   ]
+  ],
+  "demo": "notam",
+  "foot": [
+   [
+    "ailo@telkomuniversity.ac.id",
+    "mailto:ailo@telkomuniversity.ac.id"
+   ],
+   [
+    "it@airnavindonesia.co.id",
+    "mailto:it@airnavindonesia.co.id"
+   ]
+  ],
+  "tabs": [
+   {
+    "t": "Cara kerja",
+    "h": "Dari bahasa sehari-hari ke format ICAO",
+    "p": "NOTAM wajib memakai singkatan ICAO DOC 8400, padahal tidak semua pengaju ahli kodifikasi. Tim membangun lapisan pengetahuan yang menyuplai singkatan yang tepat ke LLM, tanpa melatih ulang modelnya.",
+    "b": [
+     [
+      "steps",
+      [
+       [
+        "Teks bebas",
+        "Ditulis dalam Bahasa Indonesia atau Inggris."
+       ],
+       [
+        "Pecah per frasa",
+        "N-gram menangkap frasa seperti “landasan pacu”."
+       ],
+       [
+        "Cocokkan ke kamus",
+        "Jarak indel tetap mengenali kata yang salah ketik."
+       ],
+       [
+        "Susun prompt",
+        "Instruksi, input, dan singkatan yang relevan."
+       ],
+       [
+        "LLM menulis item E",
+        "Lalu diperiksa manusia."
+       ]
+      ]
+     ],
+     [
+      "nums",
+      [
+       [
+        "28",
+        "singkatan tersering dipetakan: RWY, WIP, U/S, CLSD, FREQ, dan lainnya"
+       ],
+       [
+        "0",
+        "fine-tuning, hemat komputasi"
+       ],
+       [
+        "1",
+        "lapisan pengetahuan yang bisa dipasang ke LLM mana pun"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "t": "Alur review",
+    "h": "AI menyusun, manusia memutuskan",
+    "p": "Draf dari AI masuk ke alur review empat peran yang sama dengan proses penerbitan NOTAM di AirNav. Setiap keputusan wajib bercatatan dan tercatat di sistem.",
+    "b": [
+     [
+      "steps",
+      [
+       [
+        "Originator",
+        "Menulis pesan, generate, memeriksa draf AI, lalu Submit. Satu-satunya peran yang bisa generate."
+       ],
+       [
+        "ATS",
+        "Mereview pesan dan NOTAM, lalu memberi keputusan."
+       ],
+       [
+        "PIA",
+        "Mereview data dari ATS, atau langsung dari Originator bila dipilih."
+       ],
+       [
+        "NOF",
+        "Memberi review akhir atas data yang diterima PIA."
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Accepted",
+        "Permohonan sudah sesuai."
+       ],
+       [
+        "Revision",
+        "Kembali ke Originator dengan catatan."
+       ],
+       [
+        "Rejected",
+        "Perlu pengajuan baru."
+       ]
+      ]
+     ],
+     [
+      "say",
+      "AI tidak pernah menerbitkan NOTAM sendiri. AI hanya menyusun draf; keputusan akhir selalu di tangan personel berwenang AirNav."
+     ]
+    ]
+   },
+   {
+    "t": "SAFE AI & EASA",
+    "h": "Dikaji dengan SAFE AI Telkom University dan kerangka AI EASA",
+    "p": "SAFE AI adalah kerangka yang menjadi pijakan setiap inovasi CoE AILO. EASA (European Union Aviation Safety Agency) adalah otoritas keselamatan penerbangan Uni Eropa yang menyusun AI Roadmap 2.0 untuk penerbangan.",
+    "b": [
+     [
+      "safe",
+      [
+       [
+        "S",
+        "Secure & Sustainable",
+        [
+         "Wajib login, fitur generate hanya untuk Originator.",
+         "API key layanan AI disimpan di server, bukan di browser.",
+         "Tanpa fine-tuning, hemat komputasi dan energi.",
+         "Peta jalan: LLM di server dalam negeri agar data NOTAM tidak keluar negeri."
+        ]
+       ],
+       [
+        "A",
+        "Accurate & Accountable",
+        [
+         "Singkatan diambil dari kamus ICAO DOC 8400 untuk menekan halusinasi.",
+         "Diuji dengan 900 pasangan NOTAM riil Indonesia.",
+         "Setiap keputusan review bercatatan dan statusnya terlacak."
+        ]
+       ],
+       [
+        "F",
+        "Fast & Fair",
+        [
+         "Draf NOTAM siap kurang dari 30 detik.",
+         "Bisa ditulis dalam Bahasa Indonesia atau Inggris.",
+         "Pengaju tidak harus ahli kodifikasi; cukup dibuka lewat browser."
+        ]
+       ],
+       [
+        "E",
+        "Explainable & Ethical",
+        [
+         "Konteks singkatan berasal dari kamus yang dapat diaudit.",
+         "AI hanya menyusun draf; keputusan akhir di tangan personel AirNav.",
+         "Dibangun bersama 50+ praktisi AirNav dan dipublikasikan di IEEE."
+        ]
+       ]
+      ]
+     ],
+     [
+      "more",
+      "Posisi pada kerangka AI EASA",
+      [
+       [
+        "levels",
+        [
+         [
+          "Level 0",
+          "Otomasi informasi tanpa keputusan"
+         ],
+         [
+          "Level 1",
+          "Augmentasi dan asistensi",
+          "",
+          1
+         ],
+         [
+          "Level 2",
+          "Kerja sama manusia–AI"
+         ],
+         [
+          "Level 3",
+          "Otomasi lanjut"
+         ]
+        ]
+       ],
+       [
+        "note",
+        "Level 1: AI membantu personel, keputusan tetap pada manusia. Rujukan: EASA AI Roadmap 2.0, dipaparkan EASA di ICAO APAC DGCA ke-61, 2026."
+       ],
+       [
+        "cards",
+        [
+         [
+          "Jaminan AI dan pengelolaan data",
+          "Dibangun dan diuji dengan 900 pasangan NOTAM riil Indonesia."
+         ],
+         [
+          "Transparansi dan keterjelasan",
+          "Konteks singkatan dari kamus yang dapat diaudit; prompt bisa diperiksa."
+         ],
+         [
+          "Pengawasan manusia",
+          "Reviewer dapat menerima, merevisi, atau menolak setiap draf."
+         ],
+         [
+          "Etika dan penerimaan",
+          "Disusun bersama 50+ praktisi AirNav dan dipublikasikan di IEEE."
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "more",
+      "Enam gerbang pengaman",
+      [
+       [
+        "steps",
+        [
+         [
+          "Akses terkendali",
+          "Wajib login; generate hanya untuk Originator."
+         ],
+         [
+          "Input lengkap",
+          "Bandara, waktu UTC, jadwal, runway, isi NOTAM."
+         ],
+         [
+          "Grounding RAG",
+          "Singkatan dari kamus ICAO, menekan halusinasi."
+         ],
+         [
+          "Cek Originator",
+          "Pengaju memeriksa draf AI sebelum submit."
+         ],
+         [
+          "Review ATS dan PIA",
+          "Accepted, Revision, atau Rejected bercatatan."
+         ],
+         [
+          "Review akhir NOF",
+          "Dinyatakan sesuai oleh personel berwenang."
+         ]
+        ]
+       ],
+       [
+        "note",
+        "Gerbang 1 sampai 3 adalah pengaman teknis, gerbang 4 sampai 6 pengawasan manusia."
+       ],
+       [
+        "chips",
+        "Selaras sembilan nilai etika AI SE Menkominfo 9/2023",
+        [
+         "Inklusivitas",
+         "Kemanusiaan",
+         "Keamanan",
+         "Aksesibilitas",
+         "Transparansi",
+         "Kredibilitas dan akuntabilitas",
+         "Pelindungan data pribadi",
+         "Pembangunan berkelanjutan",
+         "Kekayaan intelektual"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "t": "Kedaulatan",
+    "h": "Langit berdaulat butuh informasi penerbangan milik sendiri",
+    "p": "Data dari Indonesia, metode rancangan sendiri, aman sejak desain, dan dipakai institusi Indonesia. Itulah dasar kemandirian teknologi transportasi udara.",
+    "b": [
+     [
+      "big",
+      "249.575 km²",
+      "Ruang udara Kepulauan Riau dan Natuna masuk FIR Jakarta dan dilayani AirNav Indonesia sejak 21 Maret 2024. Wilayah layanan makin luas, kebutuhan NOTAM yang cepat dan akurat ikut bertambah.",
+      "Dasar: Perpres 109/2022, disetujui ICAO 15 Desember 2023"
+     ],
+     [
+      "cards",
+      [
+       [
+        "Kedaulatan data",
+        "Pengetahuan berasal dari NOTAM Indonesia dan praktisi AirNav, termasuk kamus singkatan dan sinonim Bahasa Indonesia."
+       ],
+       [
+        "Kedaulatan pengetahuan",
+        "Metode retrieval dirancang tim Telkom University dan AirNav, diakui lewat publikasi IEEE ICCAI 2025."
+       ],
+       [
+        "Kemandirian operasional",
+        "Alur kerja, hak akses, dan review mengikuti proses NOTAM di AirNav, bukan produk impor yang dipaksakan."
+       ]
+      ]
+     ],
+     [
+      "road",
+      [
+       [
+        "Sekarang",
+        "Fondasi milik sendiri",
+        "Data, kamus, retrieval, dan alur kerja buatan dalam negeri."
+       ],
+       [
+        "Tahap 2",
+        "Mesin AI dalam negeri",
+        "LLM open-weight di server AirNav atau pusat data nasional."
+       ],
+       [
+        "Tahap 3",
+        "NOTAM lengkap",
+        "Item Q sampai E, terintegrasi dengan AIS nasional."
+       ],
+       [
+        "Tahap 4",
+        "Ukur dan sebarkan",
+        "Ukur dampak, lalu replikasi ke domain transportasi lain."
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "t": "Asta Cita",
+    "h": "Kontribusi nyata pada lima misi Asta Cita",
+    "p": "Hilirisasi riset kampus menjadi sistem operasional BUMN navigasi penerbangan.",
+    "b": [
+     [
+      "cards",
+      [
+       [
+        "Pertahanan, keamanan, dan kemandirian bangsa",
+        "NOTAM di ruang udara Indonesia disusun dengan teknologi dan pengetahuan sendiri.",
+        "Misi 2"
+       ],
+       [
+        "Lapangan kerja berkualitas dan infrastruktur",
+        "Memperkuat infrastruktur digital navigasi udara dan peran talenta AI nasional.",
+        "Misi 3"
+       ],
+       [
+        "SDM, sains, dan teknologi",
+        "Kolaborasi kampus dan BUMN menghasilkan riset bereputasi IEEE dan talenta AI penerbangan.",
+        "Misi 4"
+       ],
+       [
+        "Nilai tambah di dalam negeri",
+        "Dari laboratorium Telkom University menjadi sistem operasional AirNav.",
+        "Misi 5"
+       ],
+       [
+        "Reformasi birokrasi",
+        "Pengajuan digital, terlacak, dan bercatatan dari Originator hingga NOF.",
+        "Misi 7"
+       ]
+      ]
+     ],
+     [
+      "note",
+      "Rujukan: delapan misi Asta Cita Prabowo–Gibran. Judul misi diringkas."
+     ]
+    ]
+   },
+   {
+    "t": "Aplikasi",
+    "h": "Satu aplikasi web untuk seluruh alur",
+    "p": "Cukup dibuka lewat browser. Login wajib dan setiap menu mengikuti hak akses peran.",
+    "b": [
+     [
+      "cards",
+      [
+       [
+        "Pengajuan NOTAM",
+        "Pesan asli di kiri, draf dari AI di kanan, lalu Submit."
+       ],
+       [
+        "Dashboard",
+        "Status diterima, direvisi, dan ditolak."
+       ]
+      ]
+     ],
+     [
+      "chips",
+      "Fitur",
+      [
+       "Dua bahasa",
+       "Grounding ke kamus ICAO",
+       "Review bercatatan",
+       "API key disimpan di server",
+       "Akses sesuai peran",
+       "Unduh xls dan surat pdf"
+      ]
+     ]
+    ]
+   },
+   {
+    "t": "Tim & jejak",
+    "h": "Tim dan perjalanan proyek",
+    "p": "Peneliti Telkom University dan praktisi AirNav Indonesia bekerja dalam satu tim, dari pengumpulan data sampai aplikasi yang dipakai sehari-hari.",
+    "b": [
+     [
+      "line",
+      [
+       [
+        "2 Agu 2024",
+        "FGD finalisasi NOTAM AI di AirNav Indonesia"
+       ],
+       [
+        "15 Agu 2024",
+        "Dipamerkan di peresmian RICH Telkom Corpu"
+       ],
+       [
+        "7 Nov 2024",
+        "MoU AirNav Indonesia dan Telkom University"
+       ],
+       [
+        "28 Jul 2025",
+        "Peluncuran awal aplikasi di AirNav, Tangerang"
+       ],
+       [
+        "20 Okt 2025",
+        "Telkom Group Innovation Showcase, RICH Telkom Corpu"
+       ],
+       [
+        "28 Okt 2025",
+        "INARI Expo, JCC Jakarta"
+       ],
+       [
+        "6 Jan 2026",
+        "Paper terbit di IEEE Xplore (ICCAI 2025)"
+       ],
+       [
+        "Mei 2026",
+        "Hak cipta program komputer tercatat"
+       ],
+       [
+        "8 Okt 2026",
+        "Laboratorium Riset AI AirNav–CoE AILO diresmikan"
+       ],
+       [
+        "9 Okt 2026",
+        "Dipamerkan di SATRIA Summit 2026"
+       ],
+       [
+        "27 Okt 2026",
+        "USTDA Reverse Trade Mission, Arlington, AS"
+       ]
+      ]
+     ],
+     [
+      "team",
+      "Pencipta pada Surat Pencatatan Ciptaan No. 001231164 dan penulis paper IEEE ICCAI 2025",
+      [
+       [
+        "Indra Aulia",
+        "Pemimpin pengembangan, CoE AILO Telkom University"
+       ],
+       "Muhammad Izzah Alfatih",
+       "M. Azwar Zulmi",
+       "Roni Irmadi Prasetyo",
+       "Kresna Adi Catur Yogo",
+       "Ulul Azmi",
+       "Julius Hermawan",
+       "Rizwan Noor Hasfrian",
+       "David Chandra",
+       "Hermawan Novitriyanto",
+       "Setio Anggoro",
+       "Veranty"
+      ]
+     ],
+     [
+      "links",
+      [
+       [
+        "Paper IEEE ICCAI 2025",
+        "https://doi.org/10.1109/ICCAI65301.2025.11279571"
+       ],
+       [
+        "Liputan CNN Indonesia",
+        "https://www.cnnindonesia.com/teknologi/20261031052807-185-1421672/airnav-indonesia-pamerkan-inovasi-navigasi-penerbangan-di-as"
+       ],
+       [
+        "Siaran pers AirNav",
+        "https://www.airnavindonesia.co.id/berita-dan-siaran-pers/airnav-indonesia-kembangkan-aplikasi-notam-berbasis-ai/"
+       ]
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "safe-me-ai-maturity-assessment-v-01": {
+  "title": "SAFE-ME",
+  "sub": "SAFE-AI Maturity indEx",
+  "date": "11 August 2026",
+  "tint": "#123066",
+  "by": "CoE AILO Telkom University",
+  "lede": "Ukur kematangan AI organisasi Anda lewat lima pilar dan 80 butir berbasis bukti. Hasilnya bukan sekadar angka, melainkan peta prioritas perbaikan yang dapat langsung ditindaklanjuti.",
+  "cta": [
+   "Buka SAFE-ME",
+   "https://safe.ailabs.or.id/"
+  ],
+  "badges": [
+   "Responden tanpa akun",
+   "Dasbor otomatis",
+   "Konsultasi pakar",
+   "Hasil dalam PDF",
+   "Hak cipta No. 001456417"
+  ],
+  "facts": [
+   [
+    "5",
+    "pilar penilaian"
+   ],
+   [
+    "20",
+    "sub-dimensi"
+   ],
+   [
+    "80",
+    "butir berbasis bukti"
+   ],
+   [
+    "5",
+    "tingkat kematangan"
+   ]
+  ],
+  "demo": "safeme",
+  "foot": [
+   [
+    "ailo@telkomuniversity.ac.id",
+    "mailto:ailo@telkomuniversity.ac.id"
+   ],
+   [
+    "+62 851 2156 8080",
+    "tel:+6285121568080"
+   ]
+  ],
+  "tabs": [
+   {
+    "t": "Cara kerja",
+    "h": "Dari bukti organisasi ke tingkat kematangan",
+    "p": "Setiap butir dinilai dari bukti yang dapat ditunjukkan. Skor dihitung menjadi indeks, lalu dikelompokkan ke lima tingkat kematangan.",
+    "b": [
+     [
+      "steps",
+      [
+       [
+        "Masuk atau daftar",
+        "Akun organisasi dibuat sekali, lalu dipakai mengelola seluruh asesmen."
+       ],
+       [
+        "Buat sesi asesmen",
+        "Tentukan kategori responden yang diundang dan masa berlaku tautan."
+       ],
+       [
+        "Bagikan tautan",
+        "Responden mengisi melalui tautan, tanpa perlu membuat akun."
+       ],
+       [
+        "Pantau dasbor",
+        "Indeks per pilar, prinsip SAFE, dan kategori responden dihitung otomatis."
+       ],
+       [
+        "Tindak lanjuti hasil",
+        "Sub-dimensi terlemah menjadi peta prioritas perbaikan."
+       ]
+      ]
+     ],
+     [
+      "nums",
+      [
+       [
+        "80",
+        "butir berbasis bukti"
+       ],
+       [
+        "1–5",
+        "skala kematangan"
+       ],
+       [
+        "0",
+        "akun yang dibutuhkan responden"
+       ]
+      ]
+     ],
+     [
+      "say",
+      "“Kebijakan AI berlaku di seluruh organisasi dan sudah disosialisasikan, tetapi kedalaman penerapannya masih berbeda antar unit.” Contoh ilustrasi: Pilar Tata Kelola AI berada di L3 AI Ready."
+     ]
+    ]
+   },
+   {
+    "t": "Pilar & prinsip",
+    "h": "Lima pilar, empat prinsip SAFE",
+    "p": "Setiap pilar memuat empat sub-dimensi (16 butir), dan tiap sub-dimensi dinilai dari keempat prinsip SAFE. Seluruhnya berjumlah 80 butir berbasis bukti.",
+    "b": [
+     [
+      "cards",
+      [
+       [
+        "Kesiapan Strategis",
+        "Arah, kepemimpinan, dan sumber daya untuk pemanfaatan AI.",
+        "Pilar 1"
+       ],
+       [
+        "Integritas & Etika",
+        "Pemanfaatan AI yang bertanggung jawab oleh seluruh insan organisasi.",
+        "Pilar 2"
+       ],
+       [
+        "Proses & Layanan",
+        "Pemanfaatan AI yang meningkatkan mutu proses kerja dan layanan.",
+        "Pilar 3"
+       ],
+       [
+        "Infrastruktur",
+        "Data, sistem, dan keamanan yang menopang pemanfaatan AI secara andal.",
+        "Pilar 4"
+       ],
+       [
+        "Tata Kelola AI",
+        "Kebijakan, pengawasan, dan perbaikan berkelanjutan.",
+        "Pilar 5"
+       ]
+      ]
+     ],
+     [
+      "safe",
+      [
+       [
+        "S",
+        "Secure & Sustainable",
+        [
+         "Aman dan dapat dipertahankan.",
+         "Menilai keamanan data, privasi, dan keberlanjutan implementasi AI dalam jangka panjang."
+        ]
+       ],
+       [
+        "A",
+        "Accurate",
+        [
+         "Tepat dan dapat diandalkan.",
+         "Menilai ketepatan, keterukuran, dan kualitas keluaran dari proses yang melibatkan AI."
+        ]
+       ],
+       [
+        "F",
+        "Fast & Fair",
+        [
+         "Cepat sekaligus adil.",
+         "Menilai efisiensi proses beserta pemerataan manfaat AI bagi seluruh unit dan pemangku kepentingan."
+        ]
+       ],
+       [
+        "E",
+        "Explainable",
+        [
+         "Dapat dijelaskan.",
+         "Menilai transparansi cara kerja AI dan kejelasan komunikasinya kepada pemangku kepentingan."
+        ]
+       ]
+      ]
+     ],
+     [
+      "note",
+      "Penilaian memakai Evidence-Based Maturity Scale: skala 1 sampai 5 yang menyatakan kematangan bukti yang dapat ditunjukkan, bukan tingkat kesetujuan responden."
+     ]
+    ]
+   },
+   {
+    "t": "Kematangan",
+    "h": "Lima tingkat kematangan",
+    "p": "Indeks diklasifikasikan ke salah satu tingkat berikut. Tingkat L3 AI Ready menjadi ambang kesiapan minimum pemanfaatan AI.",
+    "b": [
+     [
+      "levels",
+      [
+       [
+        "L1 AI Initial",
+        "Pemanfaatan AI belum terstruktur dan bergantung pada inisiatif perorangan.",
+        "1,00–1,79"
+       ],
+       [
+        "L2 AI Emerging",
+        "Inisiatif awal muncul, tetapi aturan belum seragam antar unit.",
+        "1,80–2,59"
+       ],
+       [
+        "L3 AI Ready",
+        "Proses utama terdefinisi, berbukti, dan mulai diterapkan secara sistematis.",
+        "2,60–3,39",
+        1
+       ],
+       [
+        "L4 AI Managed",
+        "AI diterapkan luas, dipantau, dan dikelola secara konsisten.",
+        "3,40–4,19"
+       ],
+       [
+        "L5 AI Optimized",
+        "AI terintegrasi, berbasis SAFE, dan terus ditingkatkan berdasarkan data.",
+        "4,20–5,00"
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "t": "Jenis & aplikasi",
+    "h": "Pilih jenis asesmen, kelola dari satu aplikasi",
+    "p": "Setiap jenis memakai instrumen yang disusun khusus bagi konteksnya, dengan struktur penilaian yang sama sehingga skornya tetap dapat dibandingkan.",
+    "b": [
+     [
+      "cards",
+      [
+       [
+        "Corporate",
+        "Menilai kematangan AI pada perusahaan, mencakup proses bisnis, layanan pelanggan, dan tata kelola perusahaan.",
+        "SAFE-ME"
+       ],
+       [
+        "Perguruan Tinggi",
+        "Menilai kematangan AI pada institusi pendidikan tinggi, mencakup tridarma, layanan akademik, dan tata kelola perguruan tinggi.",
+        "SAFE-ME"
+       ],
+       [
+        "Dasbor ringkasan",
+        "Indeks, tingkat kematangan, profil per prinsip SAFE, dan skor tiap pilar.",
+        "Aplikasi"
+       ],
+       [
+        "Data responden",
+        "Hasil pengisian per kategori dan gelombang, dapat diunduh ke Excel.",
+        "Aplikasi"
+       ]
+      ]
+     ],
+     [
+      "chips",
+      "Fitur",
+      [
+       "Unduh laporan PDF",
+       "Unduh data Excel",
+       "Filter per kategori responden",
+       "Filter per periode dan gelombang"
+      ]
+     ],
+     [
+      "note",
+      "Akun personal dapat mencoba gratis 3 kali asesmen dengan 50 persen butir dan hasil PDF. Akun organisasi memilih paket Mingguan, Bulanan, atau Tahunan. Konsultasi pakar tersedia pada paket tertentu atau dibeli terpisah."
+     ]
+    ]
+   },
+   {
+    "t": "Kedaulatan",
+    "h": "Ukuran kematangan AI dari dan untuk Indonesia",
+    "p": "SAFE-ME adalah kerangka baru yang disesuaikan dengan prinsip SAFE untuk konteks Indonesia, sehingga organisasi Indonesia dapat mengukur kesiapannya dengan instrumen sendiri.",
+    "b": [
+     [
+      "big",
+      "Sovereign AI Maturity Assessment Framework",
+      "Dirancang CoE AILO Telkom University, divalidasi pakar, diuji coba di lingkungan internal, dan tercatat sebagai ciptaan di Kementerian Hukum RI."
+     ],
+     [
+      "cards",
+      [
+       [
+        "Kedaulatan pengetahuan",
+        "Lima pilar, 20 sub-dimensi, dan 80 butir disusun dan divalidasi oleh pakar dalam negeri, berpijak pada prinsip SAFE AI Telkom University."
+       ],
+       [
+        "Kemandirian organisasi",
+        "Hasil asesmen berupa peta prioritas perbaikan, sehingga organisasi dapat menyusun peta jalan AI-nya sendiri."
+       ],
+       [
+        "Sesuai konteks",
+        "Instrumen khusus untuk perusahaan dan perguruan tinggi, dengan struktur penilaian yang sama agar hasilnya dapat dibandingkan."
+       ]
+      ]
+     ],
+     [
+      "say",
+      "Dari Indonesia, untuk organisasi Indonesia. Kesiapan AI diukur dengan bukti, dan keputusan perbaikan tetap di tangan pimpinan organisasi."
+     ]
+    ]
+   },
+   {
+    "t": "Asta Cita",
+    "h": "Kontribusi pada misi Asta Cita",
+    "p": "Mendorong pemanfaatan AI yang siap, aman, dan berbukti di perusahaan dan perguruan tinggi.",
+    "b": [
+     [
+      "cards",
+      [
+       [
+        "Kemandirian bangsa",
+        "Kerangka ukur kematangan AI buatan dalam negeri, sehingga organisasi tidak bergantung pada standar asesmen dari luar.",
+        "Misi 2"
+       ],
+       [
+        "Lapangan kerja berkualitas dan industri",
+        "Membantu perusahaan memetakan kesiapan AI untuk meningkatkan mutu proses bisnis dan layanan.",
+        "Misi 3"
+       ],
+       [
+        "SDM, sains, teknologi, dan pendidikan",
+        "Instrumen khusus perguruan tinggi menilai kematangan AI dalam tridarma, layanan akademik, dan tata kelola kampus.",
+        "Misi 4"
+       ],
+       [
+        "Reformasi tata kelola",
+        "Pilar Tata Kelola AI menilai kebijakan, pengawasan, dan perbaikan berkelanjutan agar pemanfaatan AI transparan dan akuntabel.",
+        "Misi 7"
+       ]
+      ]
+     ],
+     [
+      "note",
+      "Rujukan: delapan misi Asta Cita Prabowo–Gibran. Judul misi diringkas."
+     ]
+    ]
+   },
+   {
+    "t": "Tim & jejak",
+    "h": "Tim dan perjalanan proyek",
+    "p": "Dirancang CoE AILO Telkom University, divalidasi pakar, dan diuji coba sebelum diluncurkan.",
+    "b": [
+     [
+      "line",
+      [
+       [
+        "Mar–Apr 2026",
+        "Merancang kerangka SAFE-ME"
+       ],
+       [
+        "Apr–Mei 2026",
+        "Validasi pakar"
+       ],
+       [
+        "5–15 Agu 2026",
+        "Uji coba tahap 1, internal Telkom University"
+       ],
+       [
+        "31 Agu 2026",
+        "Tercatat sebagai ciptaan di Kementerian Hukum RI"
+       ],
+       [
+        "8 Okt 2026",
+        "Soft launching sebagai produk Sovereign AI Maturity Assessment Framework di SATRIA Summit 2026"
+       ]
+      ]
+     ],
+     [
+      "team",
+      "Pencipta pada Surat Pencatatan Ciptaan, Kementerian Hukum RI",
+      [
+       [
+        "Prof. Ir. Agus Pratondo, Ph.D",
+        "Pimpinan proyek, CoE AILO Telkom University"
+       ],
+       "Indra Aulia",
+       "Prof. Dr. Suyanto, M.Sc.",
+       "David Chandra",
+       "Muhammad Raia Pratama Putra Wibowo",
+       "Rafi Athallah Sjakha"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "edunusa-v-01": {
+  "title": "EduNusa",
+  "date": "31 October 2026",
+  "tint": "#1f4d3a",
+  "by": "CoE AILO Telkom University",
+  "lede": "Tutor AI Socratic yang belajar dari buku pelajaran muridnya sendiri, dan berjalan offline di sekolah. Murid dipandu berpikir, bukan diberi jawaban, hingga ke daerah 3T.",
+  "cta": [
+   "Buka EduNusa",
+   "https://edunusa.ailo.ai.id/"
+  ],
+  "badges": [
+   "Hak cipta No. 001468103",
+   "PT Nusa Inspira Teknologi, startup binaan CoE AILO",
+   "Soft launching di SATRIA Summit 2026"
+  ],
+  "facts": [
+   [
+    "43",
+    "buku PDF pelajaran diproses"
+   ],
+   [
+    "14.450",
+    "potongan konten terindeks"
+   ],
+   [
+    "Kelas I–VI",
+    "banyak mapel sekolah dasar"
+   ],
+   [
+    "Offline",
+    "berjalan di perangkat sekolah"
+   ]
+  ],
+  "foot": [
+   [
+    "ailo@telkomuniversity.ac.id",
+    "mailto:ailo@telkomuniversity.ac.id"
+   ]
+  ],
+  "tabs": [
+   {
+    "t": "Data & kedaulatan",
+    "h": "Data anak tidak pernah meninggalkan sekolah",
+    "p": "AI pendidikan yang berdaulat, dari ruang kelas sendiri. Data, materi, dan mesin AI-nya berada di bawah kendali sekolah.",
+    "b": [
+     [
+      "cards",
+      [
+       [
+        "Data tetap di sekolah",
+        "Tidak dikirim ke layanan pihak ketiga.",
+        "Keamanan"
+       ],
+       [
+        "PIN 6 digit untuk siswa",
+        "Dengan batas percobaan login.",
+        "Keamanan"
+       ],
+       [
+        "Percakapan kedaluwarsa",
+        "Teks dihapus otomatis setelah 90 hari secara bawaan.",
+        "Keamanan"
+       ],
+       [
+        "Cadangan dan akses per peran",
+        "Hanya pihak berwenang yang dapat mengakses.",
+        "Keamanan"
+       ]
+      ]
+     ],
+     [
+      "cards",
+      [
+       [
+        "Kedaulatan data anak",
+        "Data belajar murid tidak keluar dari sekolah dan tidak dikirim ke layanan cloud pihak ketiga, termasuk luar negeri."
+       ],
+       [
+        "Kemandirian teknologi",
+        "Berjalan offline di perangkat sekolah, tanpa bergantung pada layanan AI berbayar dari luar negeri."
+       ],
+       [
+        "Berbasis buku sendiri",
+        "Tutor menjawab dari buku pelajaran murid Indonesia, bukan dari konten internet yang tidak terkurasi."
+       ]
+      ]
+     ],
+     [
+      "say",
+      "Dari sekolah Indonesia, untuk murid Indonesia. Data, materi, dan mesin AI-nya berada di bawah kendali sekolah."
+     ]
+    ]
+   },
+   {
+    "t": "Daerah 3T",
+    "h": "Belajar dengan tutor AI, bahkan tanpa internet",
+    "p": "Kesenjangan akses internet paling terasa di sekolah daerah tertinggal, terdepan, dan terluar.",
+    "b": [
+     [
+      "big",
+      "22,53%",
+      "sekolah dasar di Indonesia belum terakses internet pada 2024.",
+      "Sumber: data Kemendikdasmen, diolah GoodStats"
+     ],
+     [
+      "cards",
+      [
+       [
+        "Tetap jalan tanpa sinyal",
+        "Semua fitur berjalan offline di perangkat sekolah."
+       ],
+       [
+        "Melengkapi program konektivitas",
+        "Tetap bekerja saat internet satelit putus atau bandwidth terbatas."
+       ],
+       [
+        "Menguatkan guru",
+        "Membantu murid di kelas besar atau kelas rangkap saat guru terbatas."
+       ],
+       [
+        "Kualitas belajar yang setara",
+        "Tutor dan buku yang sama untuk murid di kota maupun di pelosok."
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "t": "Asta Cita",
+    "h": "Kontribusi pada tiga misi Asta Cita",
+    "p": "Teknologi AI pendidikan yang mandiri, melatih murid berpikir kritis, dan menjangkau desa.",
+    "b": [
+     [
+      "cards",
+      [
+       [
+        "Kemandirian bangsa",
+        "Teknologi AI pendidikan yang berjalan mandiri di sekolah, dengan data anak yang tetap berada di Indonesia.",
+        "Misi 2"
+       ],
+       [
+        "SDM, sains, teknologi, dan pendidikan",
+        "Tutor Socratic melatih murid berpikir kritis, bukan menyalin jawaban; guru mendapat data proses belajar.",
+        "Misi 4"
+       ],
+       [
+        "Membangun dari desa dan dari bawah",
+        "Sekolah di desa dan daerah 3T mendapat tutor yang sama berkualitasnya, tanpa menunggu internet.",
+        "Misi 6"
+       ]
+      ]
+     ],
+     [
+      "note",
+      "Rujukan: delapan misi Asta Cita Prabowo–Gibran."
+     ]
+    ]
+   },
+   {
+    "t": "Tim & jejak",
+    "h": "Tim dan perjalanan proyek",
+    "p": "Riset CoE AILO Telkom University yang dihilirkan menjadi produk oleh PT Nusa Inspira Teknologi, startup binaan program inkubasi CoE AILO.",
+    "b": [
+     [
+      "line",
+      [
+       [
+        "Mar 2026",
+        "Tahap requirement dan analisis"
+       ],
+       [
+        "Mar–Jun 2026",
+        "Tahap pengembangan"
+       ],
+       [
+        "Jun–Agu 2026",
+        "Tahap fine-tuning dan optimasi"
+       ],
+       [
+        "11 Agu 2026",
+        "Pertama kali diumumkan di Jakarta Barat"
+       ],
+       [
+        "4 Sep 2026",
+        "Pengajuan pencatatan hak cipta program komputer"
+       ],
+       [
+        "8 Okt 2026",
+        "Soft launching sebagai produk Sovereign AI di SATRIA Summit 2026"
+       ]
+      ]
+     ],
+     [
+      "road",
+      [
+       [
+        "Sekarang",
+        "Fondasi tutor",
+        "Tutor Socratic, latihan soal, dashboard guru, ingest buku PDF dan Markdown."
+       ],
+       [
+        "Berikutnya",
+        "Lebih adaptif",
+        "Penilaian jawaban murid yang lebih adaptif, progres per bab, pujian dan bintang."
+       ],
+       [
+        "Lanjutan",
+        "Siap dipasang",
+        "Model yang dilatih khusus, uji di perangkat sekolah, paket instalasi Docker."
+       ]
+      ]
+     ],
+     [
+      "team",
+      "Pencipta pada Surat Pencatatan Ciptaan No. 001468103",
+      [
+       "Rizky Fadhillah",
+       "Indra Aulia",
+       "Agus Pratondo",
+       "David Chandra",
+       "M. Azwar Zulmi"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "startup-inkubasi-nusa-inspira-teknologi": {
+  "title": "Nusa Inspira Teknologi",
+  "sub": "Startup Inkubasi",
+  "date": "27 April 2026",
+  "tint": "#0b4a55",
+  "by": "Program inkubasi CoE AILO Telkom University",
+  "lede": "Sebagai startup binaan program inkubasi CoE AILO Telkom University untuk menginisiasi lapangan kerja baru, Nusa Inspira Teknologi menghilirkan riset AI kampus menjadi produk dan layanan yang berdampak nyata bagi industri dan masyarakat.",
+  "foot": [
+   [
+    "ailo@telkomuniversity.ac.id",
+    "mailto:ailo@telkomuniversity.ac.id"
+   ]
+  ],
+  "tabs": [
+   {
+    "t": "Startup inkubasi",
+    "h": "Dari riset menjadi bisnis",
+    "p": "Sebagai Pusat Unggulan Iptek Perguruan Tinggi (PUI-PT), CoE AILO Telkom University menjalankan amanah pemerintah untuk menginkubasi startup berbasis teknologi. Melalui program ini, hasil riset AI kampus dikembangkan menjadi produk dan layanan yang siap dipakai.",
+    "b": [
+     [
+      "cards",
+      [
+       [
+        "Riset dan teknologi",
+        "Akses ke hasil riset, tenaga ahli, dan fasilitas komputasi AI CoE AILO.",
+        "Dukungan"
+       ],
+       [
+        "Pendampingan bisnis",
+        "Mentoring pengembangan produk, model bisnis, dan strategi pasar.",
+        "Dukungan"
+       ],
+       [
+        "Jejaring mitra",
+        "Koneksi ke mitra industri, pemerintah, dan kampus untuk uji coba dan komersialisasi.",
+        "Dukungan"
+       ]
+      ]
+     ],
+     [
+      "note",
+      "NIT adalah startup binaan CoE AILO yang mengubah hasil riset kecerdasan artifisial menjadi solusi bagi industri, instansi, dan masyarakat."
+     ],
+     [
+      "say",
+      "Riset kampus. Solusi nyata. Untuk Indonesia."
+     ]
+    ]
+   }
+  ]
+ }
+}

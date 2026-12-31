@@ -138,5 +138,5 @@ export function RichContent({ html, className, style }: { html: string; classNam
   }, [html]);
 
   // Forms inside a page have no destination of their own; their script reads the fields, so a submit must never navigate.
-  return <div ref={ref} className={className} style={style} onSubmit={(e) => e.preventDefault()} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div ref={ref} className={className} style={style} suppressHydrationWarning onSubmit={(e) => e.preventDefault()} dangerouslySetInnerHTML={{ __html: html }} />;
 }

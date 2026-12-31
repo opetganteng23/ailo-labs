@@ -3,6 +3,13 @@
 Rules: see [CLAUDE.md](CLAUDE.md). `[ ]` belum · `[~]` sedang dikerjakan · `[x]` selesai · `[!]` perlu keputusan user.
 Sumber: `AILO_Evaluasi_Menyeluruh_dan_Rencana_Perbaikan.md` (evaluasi 30 Sep 2026).
 
+
+## Redesign website AILO (31 Des)
+- [~] Permintaan user: "terapkan semua lalu push ke git dan redeploy" - desain baru dari folder `redesign/` (prototype statis) dipasang ke aplikasi Next.js: semua halaman publik dengan data asli dari CMS, form tersambung ke API, plus tampilan admin/dosen/login.
+  - Dikerjakan: route group `(site)` + `(app)`, `src/site`, `public/site`; booking/pendaftaran/kontak/chatbot/pembaca PDF tersambung ke API; admin: sidebar, panggung + gambar titik, dashboard, Ctrl K (`/api/admin/find`), daftar grid, kalender minggu, login; field baru `editorLayout` di Project/Service. Header dalam sekarang nav penuh (CLAUDE.md diperbarui).
+  - Belum dari prototype: editor "studio" layar penuh, meja periksa member dengan kartu hidup, filter di panggung atas (fungsi lamanya tetap ada dengan gaya baru).
+  - Verifikasi lokal (MongoDB uji): typecheck, lint, build lolos; Playwright 1440 + 390 semua halaman publik, admin, dosen, login; alur form, approve booking, toggle editorLayout. Belum dicek di live.
+
 ## HTML interaktif di Project/Service/News/Research, tanpa iframe (31 Okt)
 - [~] Permintaan user: mode HTML di editor harus benar-benar interaktif (contoh: halaman mockup di folder Edulyfe EPTA / Edulyfe-english: tombol, input, onclick, script), untuk admin DAN dosen, langsung di halaman (bukan iframe). Temuan: skrip admin sudah disimpan bertanda tangan dan dijalankan terlingkup, tetapi sanitizer membuang button/input/form/select/textarea, atribut onclick dan svg, sehingga skripnya tidak punya elemen untuk dikendalikan; pesan di editor juga menyesatkan.
   - Rencana: sanitizer trusted mengizinkan kontrol form + svg + data-*; atribut on* diangkat jadi kode yang ikut ditandatangani (satu lingkup dengan skrip); dosen (htmlTrusted) boleh menulis skrip tetapi tersimpan sebagai `pending` (tidak jalan) sampai admin menyimpan/menyetujui (tanda tangan dibuat saat admin menyimpan); pratinjau admin tidak menjalankan skrip pending; pesan editor diperbarui.

@@ -4,7 +4,7 @@ Monorepo for the AILO website and backend.
 
 ## Structure
 
-- `apps/backend`: TypeScript Next.js backend with MongoDB, API routes, and the homepage. The homepage is served at `/` via `src/app/route.ts`, which returns the static file at `apps/backend/public/homepage.html` (logos live alongside it in `apps/backend/public/`).
+- `apps/backend`: TypeScript Next.js app with MongoDB. `src/app/(site)` holds the public pages, `src/app/(app)` the admin, lecturer (dosen) and sign-in pages; each group has its own root layout and styles. Public markup and data loaders are in `src/site`, their styles and browser scripts in `public/site`.
 - `AILO_Master_Technical_Specification .md`: project technical specification.
 
 ## Commands

@@ -1,0 +1,198 @@
+{
+ "NOTAM": [
+  [
+   "Runway Halim",
+   [
+    [
+     "landasan pacu",
+     "RWY"
+    ],
+    [
+     "06/24"
+    ],
+    [
+     "ditutup",
+     "CLSD"
+    ],
+    [
+     "dikarenakan ada",
+     "DUE TO"
+    ],
+    [
+     "pengerjaan",
+     "WIP"
+    ],
+    [
+     "di"
+    ],
+    [
+     "Bandar Udara",
+     "AD"
+    ],
+    [
+     "Halim Perdana Kusuma"
+    ]
+   ],
+   "RWY 06/24 CLSD DUE TO WIP",
+   "Contoh nyata dari dataset riset",
+   "RWY = runway, CLSD = closed, DUE TO = due to, WIP = work in progress, AD = aerodrome"
+  ],
+  [
+   "Overlay Soekarno-Hatta",
+   [
+    [
+     "Runway",
+     "RWY"
+    ],
+    [
+     "07L/25R"
+    ],
+    [
+     "Bandara",
+     "AD"
+    ],
+    [
+     "Soekarno-Hatta"
+    ],
+    [
+     "ditutup",
+     "CLSD"
+    ],
+    [
+     "karena",
+     "DUE TO"
+    ],
+    [
+     "pekerjaan",
+     "WIP"
+    ],
+    [
+     "overlay"
+    ]
+   ],
+   "RWY 07L/25R CLSD DUE TO OVERLAY WIP",
+   "Contoh dari siaran pers AirNav",
+   "RWY = runway, AD = aerodrome, CLSD = closed, DUE TO = due to, WIP = work in progress"
+  ],
+  [
+   "Taxiway (English)",
+   [
+    [
+     "Taxiway",
+     "TWY"
+    ],
+    [
+     "B is"
+    ],
+    [
+     "closed",
+     "CLSD"
+    ],
+    [
+     "due to",
+     "DUE TO"
+    ],
+    [
+     "work in progress",
+     "WIP"
+    ]
+   ],
+   "TWY B CLSD DUE TO WIP",
+   "Contoh dari paper IEEE",
+   "TWY = taxiway, CLSD = closed, DUE TO = due to, WIP = work in progress"
+  ],
+  [
+   "Frekuensi",
+   [
+    [
+     "Frekuensi",
+     "FREQ"
+    ],
+    [
+     "118.1 MHz"
+    ],
+    [
+     "tidak dapat digunakan",
+     "U/S"
+    ],
+    [
+     "karena",
+     "DUE TO"
+    ],
+    [
+     "pemeliharan",
+     "MAINT"
+    ]
+   ],
+   "FREQ 118.1MHZ U/S DUE TO MAINT",
+   "Ilustrasi; salah ketik tetap cocok",
+   "FREQ = frequency, U/S = unserviceable, DUE TO = due to, MAINT = maintenance"
+  ]
+ ],
+ "PILLARS": [
+  "Kesiapan Strategis",
+  "Integritas & Etika",
+  "Proses & Layanan",
+  "Infrastruktur",
+  "Tata Kelola AI"
+ ],
+ "LEVELS": [
+  "AI Initial",
+  "AI Emerging",
+  "AI Ready",
+  "AI Managed",
+  "AI Optimized"
+ ],
+ "SAFEME": [
+  [
+   "Baru mulai",
+   [
+    1.4,
+    1.6,
+    1.3,
+    1.5,
+    1.2
+   ]
+  ],
+  [
+   "Berkembang",
+   [
+    2.4,
+    2.2,
+    2,
+    2.6,
+    2.1
+   ]
+  ],
+  [
+   "Siap",
+   [
+    3.2,
+    3,
+    3.4,
+    2.8,
+    3.1
+   ]
+  ],
+  [
+   "Terkelola",
+   [
+    3.9,
+    3.6,
+    3.8,
+    4,
+    3.5
+   ]
+  ],
+  [
+   "Optimal",
+   [
+    4.6,
+    4.4,
+    4.7,
+    4.5,
+    4.3
+   ]
+  ]
+ ]
+}

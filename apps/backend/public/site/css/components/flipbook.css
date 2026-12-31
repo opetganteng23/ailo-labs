@@ -1,0 +1,28 @@
+/* Pembaca buku yang halamannya dibalik */
+.fb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff;background:radial-gradient(circle at 50% 46%,#00738c,#00495a 42%,#00303c 88%);overflow:hidden}
+.fb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:fade .35s var(--out)}
+.fb header{display:flex;align-items:center;gap:4px;padding:8px max(1.6vw,12px)}.fb header b{flex:1;font-size:15.5px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fb header :is(button,a){display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:#fff;transition:background .2s}.fb header :is(button,a):hover{background:#ffffff24}.fb header [data-f=zoom][aria-pressed=true]{background:#fff;color:var(--deep)}
+.fb svg{width:23px;height:23px}
+.fb-stage{position:relative;overflow:hidden;scrollbar-color:#7cc4d3 transparent}.fb.big .fb-stage{overflow:auto}
+.fb-pad{display:grid;place-items:center;min-width:100%;width:max-content;min-height:100%;padding:14px}
+.fb-book{--x:0px;position:relative;width:calc(var(--w)*2);height:var(--h);translate:var(--x) 0;transition:translate .85s var(--out);perspective:2600px;cursor:pointer;touch-action:pan-y;user-select:none;animation:fb-in .8s var(--out)}
+@keyframes fb-in{from{opacity:0;scale:.86;rotate:-2deg}}
+.fb.one .fb-book{width:var(--w)}.fb.big .fb-book{touch-action:auto;cursor:grab}.fb.big .fb-book:active{cursor:grabbing}.fb-stage:focus{outline:0}
+.fb-pg{position:absolute;top:0;width:var(--w);height:100%;background:#fff;box-shadow:0 26px 50px -22px #000c}.fb-pg.l{left:0;border-radius:4px 0 0 4px}.fb-pg.r{right:0;border-radius:0 4px 4px 0}.fb.one .l{display:none}
+.fb-pg.off{visibility:hidden}
+.fb-pg canvas{display:block;width:100%;height:100%;border-radius:inherit}
+.fb-pg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}.fb-pg.l::after{background:linear-gradient(270deg,#0005,#0001 5%,#0000 13%)}.fb-pg.r::after{background:linear-gradient(90deg,#0004,#0001 5%,#0000 13%)}
+.fb-pg::before{content:"";position:absolute;top:3px;bottom:3px;background:repeating-linear-gradient(90deg,#fff 0 1px,#b9c4c7 1px 2px)}.fb-pg.l::before{right:100%;width:var(--el)}.fb-pg.r::before{left:100%;width:var(--er)}
+.fb-leaf{position:absolute;top:0;left:50%;width:var(--w);height:100%;transform-style:preserve-3d;pointer-events:none}.fb.one .fb-leaf{left:0}
+.fb-s{position:absolute;top:0;left:100%;width:calc(var(--w)/20);height:100%;transform-origin:0 50%;transform-style:preserve-3d}.fb-leaf>.fb-s{left:0}
+.fb-s>:is(canvas,i){position:absolute;top:0;left:0;width:calc(100% + .7px);height:100%;backface-visibility:hidden}.fb-s>.bk{transform:rotateY(180deg)}
+.fb-go{position:absolute;top:50%;display:grid;place-items:center;width:54px;height:54px;margin-top:-27px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;transition:background .2s,color .2s,translate .3s var(--out)}.fb-go.p{left:max(1.4vw,10px)}.fb-go.n{right:max(1.4vw,10px)}
+.fb-go:hover{background:#fff;color:var(--deep)}.fb-go.n:hover{translate:4px 0}.fb-go.p:hover{translate:-4px 0}
+.fb footer{display:flex;align-items:center;gap:20px;padding:6px max(6vw,18px) 16px;background:none;color:#fff}.fb footer span{min-width:84px;text-align:right;font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums}
+.fb input{flex:1;height:32px;margin:0;appearance:none;background:none;cursor:pointer}
+.fb input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--orange) var(--p,0%),#ffffff40 0)}.fb input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 3px 10px #0006}
+.fb input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--orange) var(--p,0%),#ffffff40 0)}.fb input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+.fb-wait{position:absolute;inset:0;display:grid;place-content:center;font-size:17px;font-weight:500}.fb-wait a{text-decoration:underline;text-underline-offset:4px;text-align:center}
+.fb [hidden]{display:none!important}.still .fb,.still .fb-book{animation:none!important;transition:none}
+@media(max-width:700px){.fb-go{top:auto;bottom:62px;width:46px;height:46px}.fb-stage{margin-bottom:58px}.fb footer{padding-bottom:12px}}

@@ -9,6 +9,8 @@ const projectSchema = new Schema(
     cardTitle: { type: String, trim: true },
     cardSummary: { type: String, trim: true },
     content: { type: String, default: "" },
+    /** Some projects have a designed page (src/site/curated); true shows the editor content instead. */
+    editorLayout: { type: Boolean, default: false },
     categories: { type: [String], default: [], index: true },
     images: { type: [String], default: [] },
     status: { type: String, enum: ["ongoing", "completed", "planned"], default: "planned" },
