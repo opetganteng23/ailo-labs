@@ -2,6 +2,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { connectToDatabase } from "@/lib/mongodb";
+import { LangButton } from "@/components/LangButton";
+import { getLang } from "@/site/i18n/server";
 import { Booking } from "@/models/Booking";
 import { Device } from "@/models/Device";
 import { Lab } from "@/models/Lab";
@@ -21,8 +23,23 @@ type PassBooking = {
   member?: { photo?: string; approvedAs?: string; requestedAs?: string };
 };
 
-const fmt = (d: Date) =>
-  new Date(d).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const TEXT = {
+  en: {
+    brand: "AILO lab access", pass: "Booking pass", invalid: "Not valid", invalidSub: (st: string) => `This booking is ${st}.`,
+    early: "Not started yet", earlySub: (d: string) => `Valid from ${d} WIB.`, expired: "Expired", expiredSub: (d: string) => `Ended ${d} WIB.`,
+    valid: "Valid now", validSub: (d: string) => `Until ${d} WIB.`, noCard: "No member card", booked: "Booked", location: "Location", from: "From", until: "Until",
+    foot: 'Staff: check the photo matches the person and the status says "Valid now".', lab: "AILO lab",
+  },
+  id: {
+    brand: "Akses lab AILO", pass: "Tiket peminjaman", invalid: "Tidak berlaku", invalidSub: (st: string) => `Status peminjaman ini: ${({ pending: "menunggu persetujuan", rejected: "ditolak", cancelled: "dibatalkan" } as Record<string, string>)[st] ?? st}.`,
+    early: "Belum mulai", earlySub: (d: string) => `Berlaku mulai ${d} WIB.`, expired: "Sudah berakhir", expiredSub: (d: string) => `Berakhir ${d} WIB.`,
+    valid: "Berlaku", validSub: (d: string) => `Sampai ${d} WIB.`, noCard: "Tanpa kartu member", booked: "Dipinjam", location: "Lokasi", from: "Mulai", until: "Selesai",
+    foot: 'Petugas: pastikan foto sesuai dengan orangnya dan statusnya "Berlaku".', lab: "Lab AILO",
+  },
+};
+
+const fmt = (d: Date, lang: "en" | "id") =>
+  new Date(d).toLocaleString(lang === "id" ? "id-ID" : "en-GB", { timeZone: "Asia/Jakarta", weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 /**
  * Opened by scanning the QR in the approval email. Lab staff check the big
@@ -43,32 +60,35 @@ export default async function BookingPassPage({ params }: { params: Promise<{ co
     .populate("member", "photo approvedAs requestedAs")
     .lean<PassBooking>();
   if (!booking) notFound();
+  const lang = await getLang();
+  const say = TEXT[lang];
 
   const now = new Date();
   const start = new Date(booking.startDateTime);
   const end = new Date(booking.endDateTime);
   const state =
     booking.status !== "approved" && booking.status !== "completed"
-      ? { key: "invalid", title: "Not valid", sub: `This booking is ${booking.status}.` }
+      ? { key: "invalid", title: say.invalid, sub: say.invalidSub(booking.status) }
       : now < start
-        ? { key: "early", title: "Not started yet", sub: `Valid from ${fmt(start)} WIB.` }
+        ? { key: "early", title: say.early, sub: say.earlySub(fmt(start, lang)) }
         : now > end
-          ? { key: "expired", title: "Expired", sub: `Ended ${fmt(end)} WIB.` }
-          : { key: "valid", title: "Valid now", sub: `Until ${fmt(end)} WIB.` };
+          ? { key: "expired", title: say.expired, sub: say.expiredSub(fmt(end, lang)) }
+          : { key: "valid", title: say.valid, sub: say.validSub(fmt(end, lang)) };
 
-  const what = booking.device?.name ? `${booking.device.name} · ${booking.lab?.name ?? ""}` : booking.lab?.name ?? "AILO lab";
+  const what = booking.device?.name ? `${booking.device.name} · ${booking.lab?.name ?? ""}` : booking.lab?.name ?? say.lab;
 
   return (
-    <main className="pass-shell">
+    <main className="pass-shell" lang={lang}>
       <div className="pass-card">
         <div className="pass-brand">
           <span className="pass-mark">
             <Image src="/logo-square.png" alt="AILO" width={26} height={26} />
           </span>
           <span>
-            <strong>AILO lab access</strong>
-            <small>Booking pass</small>
+            <strong>{say.brand}</strong>
+            <small>{say.pass}</small>
           </span>
+          <LangButton lang={lang} />
         </div>
 
         <div className={`pass-status pass-${state.key}`} role="status">
@@ -85,26 +105,26 @@ export default async function BookingPassPage({ params }: { params: Promise<{ co
           )}
           <span>
             <strong>{booking.borrowerName}</strong>
-            <small>{booking.memberCardId ?? "No member card"}</small>
+            <small>{booking.memberCardId ?? say.noCard}</small>
             {(booking.member?.approvedAs || booking.member?.requestedAs) && <small>{booking.member.approvedAs ?? booking.member.requestedAs}</small>}
           </span>
         </div>
 
         <dl className="pass-details">
-          <dt>Booked</dt>
+          <dt>{say.booked}</dt>
           <dd>{what}</dd>
           {booking.lab?.location && (
             <>
-              <dt>Location</dt>
+              <dt>{say.location}</dt>
               <dd>{booking.lab.location}</dd>
             </>
           )}
-          <dt>From</dt>
-          <dd>{fmt(start)} WIB</dd>
-          <dt>Until</dt>
-          <dd>{fmt(end)} WIB</dd>
+          <dt>{say.from}</dt>
+          <dd>{fmt(start, lang)} WIB</dd>
+          <dt>{say.until}</dt>
+          <dd>{fmt(end, lang)} WIB</dd>
         </dl>
-        <p className="pass-foot">Staff: check the photo matches the person and the status says &quot;Valid now&quot;.</p>
+        <p className="pass-foot">{say.foot}</p>
       </div>
     </main>
   );
