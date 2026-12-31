@@ -375,3 +375,22 @@ main:has(.dash) > .stage-fig { top: 18px; width: 42%; height: calc(max(400px, 54
 }
 .studio-head textarea[name="title"] { field-sizing: content; }
 .studio-head [style*="color"] { color: #b9d7dd !important; }
+
+/* Member review desk: the queue, then the applicant's card beside the decision. */
+.desk { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 16px; min-height: 0; }
+.desk-no { width: 36px; height: 36px; flex-shrink: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: #dcecee; color: #00566b; font-weight: 700; font-size: 13px; }
+.desk-review { padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.desk-review > div { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.desk-card { position: relative; overflow: hidden; border-radius: 16px; padding: 18px 18px 20px; background: linear-gradient(135deg, #00495a, #00809d); color: #fff; box-shadow: 0 16px 34px -18px #00303c; }
+.desk-card-top { display: flex; gap: 14px; }
+.desk-card-top img, .desk-card-blank { width: 72px; height: 96px; flex-shrink: 0; border-radius: 10px; object-fit: cover; background: #dcecee; color: #00566b; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; }
+.desk-card-top div { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; }
+.desk-card-top b { font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+.desk-card p { margin: 18px 0 0; font-size: 12.5px; color: #cfe7ec; }
+.desk-card i { position: absolute; left: 0; bottom: 0; height: 6px; background: #f37121; transition: width .3s; }
+.desk-checks { display: flex; flex-direction: column; gap: 2px; }
+.desk-checks > span { font-weight: 700; margin-bottom: 6px; }
+.desk-checks label { display: flex; flex-direction: row; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid #eeece6; font-size: 14px; font-weight: 500; }
+.desk-checks input { width: 18px; height: 18px; accent-color: #00809d; }
+@media (max-width: 1200px) { .desk-review { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr); } }

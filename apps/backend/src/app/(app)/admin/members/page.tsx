@@ -7,6 +7,7 @@ import { listMemberFaculties } from "@/lib/memberFacultiesDb";
 import { listTeamCategories } from "@/lib/teamCategoriesDb";
 import { MEMBER_CATEGORIES, Member } from "@/models/Member";
 import { MemberCard } from "@/components/MemberCard";
+import { DeskCard } from "@/components/admin/DeskCard";
 import { teamCategoryFor } from "@/lib/teamBoardSync";
 
 import { ImageUploadField } from "@/components/ImageUploadField";
@@ -110,7 +111,7 @@ export default async function AdminMembersPage({
         </div>
       </div>
 
-      <div className="admin2-split-460 admin2-fill">
+      <div className="desk admin2-fill">
         <section className="admin2-panel" style={{ display: "flex", flexDirection: "column" }}>
           <div className="admin2-panel-toolbar" style={{ padding: "14px 16px" }}>
             <div className="admin2-tabs">
@@ -162,7 +163,7 @@ export default async function AdminMembersPage({
           <div className="admin2-scroll">
           {items.length === 0 && <p className="admin2-table-empty">No {current} applications match these filters.</p>}
 
-          {items.map((m) => (
+          {items.map((m, n) => (
             <Link
               key={m._id}
               href={`/admin/members?${filterParams({ id: m._id })}`}
@@ -177,22 +178,13 @@ export default async function AdminMembersPage({
                 background: selected?._id === m._id ? "#f2f9f9" : "transparent",
               }}
             >
-              {m.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element -- arbitrary uploaded image, no static optimization needed
-                <img src={m.photo} alt="" style={{ width: 42, height: 42, borderRadius: 999, objectFit: "cover", flexShrink: 0 }} />
-              ) : (
-                <span style={{ width: 42, height: 42, flexShrink: 0, borderRadius: 999, background: "#dde5f0", color: "#1f4e8c", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  {m.name.charAt(0).toUpperCase()}
-                </span>
-              )}
+              <span className="desk-no">{String(n + 1).padStart(2, "0")}</span>
               <span style={{ display: "flex", flexDirection: "column", gap: 2, flexGrow: 1, minWidth: 0, textAlign: "left" }}>
                 <span style={{ fontSize: 15, fontWeight: 700, color: "#15201f" }}>{m.name}</span>
-                <span style={{ fontSize: 13, color: "#6b7573", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{m.email}</span>
+                <span style={{ fontSize: 13, color: "#6b7573", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {m.approvedAs ?? m.requestedAs} · {new Date(m.createdAt).toLocaleDateString("en-GB")}
+                </span>
               </span>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#0b454c", background: "#e3f1f1", borderRadius: 999, padding: "4px 10px", whiteSpace: "nowrap" }}>
-                {m.approvedAs ?? m.requestedAs}
-              </span>
-              <span style={{ fontSize: 13, color: "#6b7573", width: 70, textAlign: "right", flexShrink: 0 }}>{new Date(m.createdAt).toLocaleDateString("en-GB")}</span>
             </Link>
           ))}
           </div>
@@ -224,8 +216,10 @@ export default async function AdminMembersPage({
 
               <div className="admin2-scroll">
               {selected.status === "pending" && (
-                <form action={approveMemberAction} style={{ padding: "20px 22px", display: "flex", flexDirection: "column", gap: 16 }}>
+                <form action={approveMemberAction} key={selected._id} className="desk-review">
                   <input type="hidden" name="id" value={selected._id} />
+                  <div>
+                    <DeskCard name={selected.name} photo={selected.photo} category={selected.requestedAs} />
                   <div style={{ display: "grid", gridTemplateColumns: "130px minmax(0, 1fr)", gap: "10px 12px", fontSize: 14 }}>
                     <span style={{ color: "#6b7573" }}>Requested as</span>
                     <span style={{ fontWeight: 600 }}>{selected.requestedAs}</span>
@@ -268,8 +262,10 @@ export default async function AdminMembersPage({
                     )}
                   </div>
 
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: 14, borderRadius: 12, background: "#f7f6f2" }}>
-                    <span style={{ fontSize: 13, fontWeight: 700 }}>Verification</span>
+                  </div>
+                  <div>
+                  <div className="desk-checks">
+                    <span>Check before approving</span>
                     <label style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 14, fontWeight: 400 }}>
                       <input type="checkbox" name="nameMatches" style={{ width: 18, height: 18 }} />
                       Name matches the proof document
@@ -328,6 +324,7 @@ export default async function AdminMembersPage({
                     <button type="submit" className="admin2-btn" style={{ flexGrow: 1, height: 46, justifyContent: "center" }}>
                       Approve &amp; generate card
                     </button>
+                  </div>
                   </div>
                 </form>
               )}
