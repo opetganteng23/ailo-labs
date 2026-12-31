@@ -12,9 +12,9 @@ Sumber: `AILO_Evaluasi_Menyeluruh_dan_Rencana_Perbaikan.md` (evaluasi 30 Sep 202
 
 ## Selesaikan sisa redesign (31 Des, "selesaikan semua, teks web bisa en bisa id")
 - [x] Situs publik dua bahasa dengan tombol EN / ID (cookie `lang`, default mengikuti bahasa browser). Teks antarmuka dan halaman rancangan diterjemahkan (`src/site/i18n`); isi yang ditulis di CMS tetap dalam bahasa aslinya. Diuji lokal: Playwright semua halaman publik ID dan EN, tombol ganti di 1440 dan 390. Belum dicek di live.
-- [ ] Tes booking lab untuk satu alat
-- [ ] Admin: editor layar penuh
-- [ ] Admin: meja periksa member dengan kartu
+- [x] Tes booking lab untuk satu alat: berhasil, tidak ada perubahan kode (lokal: kirim, setujui, jam yang sama terkunci, bentrok ditolak API)
+- [x] Admin: editor layar penuh (News, Projects, Research, Services; admin dan dosen). Diuji lokal: screenshot 1440 dan 390, simpan artikel baru tersimpan ke database. Belum dicek di live.
+- [~] Admin: meja periksa member dengan kartu
 - [ ] Admin: filter pindah ke bagian atas halaman
 - [ ] Booking pass dan verifikasi kartu dengan gaya baru
 

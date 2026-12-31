@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ImageUploadField } from "@/components/ImageUploadField";
 import { RichTextEditor } from "@/components/RichTextEditor";
 import { CategoryField } from "@/components/CategoryField";
+import { StudioBar, StudioSide, type StudioTab } from "@/components/admin/Studio";
 import type { CatalogConfig } from "@/lib/catalog";
 
 import { EditorLayoutField } from "@/components/admin/EditorLayoutField";
@@ -33,16 +34,23 @@ export type CatalogInitial = {
 export function CatalogForm({ config, initial }: { config: CatalogConfig; initial?: CatalogInitial }) {
   const [status, setStatus] = useState(initial?.status ?? "published");
   const editing = Boolean(initial);
+  // Entries with a written page (services) get the full-screen editor; the short forms stay in the page.
+  const studio = config.content;
+  const Side = studio ? StudioSide : "div";
+  const sideProps = studio ? { tabs: ["details", "organise"] as StudioTab[] } : { style: { display: "flex", flexDirection: "column", gap: 20 } as const };
+  const save = editing ? "Save changes" : `Add ${config.singular}`;
 
   return (
-    <form action={editing ? updateCatalogAction : createCatalogAction}>
+    <form action={editing ? updateCatalogAction : createCatalogAction} className={studio ? "studio" : undefined}>
       <input type="hidden" name="kind" value={config.kind} />
       {initial && <input type="hidden" name="id" value={initial._id} />}
       <input type="hidden" name="status" value={status} />
 
+      {studio && <StudioBar href={`/admin/${config.kind}`} section={config.label} title={initial?.title ?? `New ${config.singular}`} save={save} />}
+
       <div className="admin2-editor-grid">
-        <div style={{ display: "flex", flexDirection: "column", gap: 24, minWidth: 0 }}>
-          <section className="admin2-section">
+        <div className={studio ? "studio-canvas" : undefined} style={studio ? undefined : { display: "flex", flexDirection: "column", gap: 24, minWidth: 0 }}>
+          <section className={studio ? "admin2-section studio-head" : "admin2-section"}>
             <div className="admin2-field">
               <label htmlFor="title">
                 {config.titleLabel}
@@ -75,7 +83,7 @@ export function CatalogForm({ config, initial }: { config: CatalogConfig; initia
           </section>
 
           {config.content && (
-            <section className="admin2-section" style={{ padding: 0 }}>
+            <section className="admin2-section studio-body" style={{ padding: 0 }}>
               <div className="admin2-panel-toolbar" style={{ padding: "18px 28px" }}>
                 <h2>Details</h2>
               </div>
@@ -87,8 +95,9 @@ export function CatalogForm({ config, initial }: { config: CatalogConfig; initia
           )}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <section className="admin2-section pad-sm">
+        {/* @ts-expect-error -- the props follow whichever element was picked above */}
+        <Side {...sideProps}>
+          <section data-tab="details" className="admin2-section pad-sm">
             <h2>Visibility</h2>
             <div className="admin2-radio-group" role="radiogroup" aria-label="Status" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               {(["published", "draft"] as const).map((s) => (
@@ -105,13 +114,13 @@ export function CatalogForm({ config, initial }: { config: CatalogConfig; initia
           </section>
 
           {config.kind === "services" && (
-            <section className="admin2-section pad-sm">
+            <section data-tab="organise" className="admin2-section pad-sm">
               <h2>Categories</h2>
               <CategoryField kind="service" defaultValue={initial?.categories} />
             </section>
           )}
 
-          <section className="admin2-section pad-sm">
+          <section data-tab="details" className="admin2-section pad-sm">
             <h2>{config.kind === "partners" ? "Logo" : "Image"}</h2>
             <ImageUploadField name="image" label="" defaultValue={initial?.image} hint={config.kind === "partners" ? "Logo with transparent or white background" : "PNG, JPG or WEBP"} />
             {config.file && (
@@ -131,10 +140,12 @@ export function CatalogForm({ config, initial }: { config: CatalogConfig; initia
             )}
           </section>
 
-          <button type="submit" className="admin2-btn" style={{ width: "100%", justifyContent: "center" }}>
-            {editing ? "Save changes" : `Add ${config.singular}`}
-          </button>
-        </div>
+          {!studio && (
+            <button type="submit" className="admin2-btn" style={{ width: "100%", justifyContent: "center" }}>
+              {save}
+            </button>
+          )}
+        </Side>
       </div>
     </form>
   );

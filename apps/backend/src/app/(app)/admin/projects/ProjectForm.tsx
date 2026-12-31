@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { StudioBar, StudioSide } from "@/components/admin/Studio";
 import { EditorLayoutField } from "@/components/admin/EditorLayoutField";
 import { ImageUploadField } from "@/components/ImageUploadField";
 import { RichTextEditor } from "@/components/RichTextEditor";
@@ -72,15 +73,17 @@ export function ProjectForm({
   const doneCount = checklist.filter((c) => c.done).length;
 
   return (
-    <form action={mode === "edit" ? updateAction : createAction}>
+    <form action={mode === "edit" ? updateAction : createAction} className="studio">
       {mode === "edit" && initial && <input type="hidden" name="id" value={initial._id} />}
       <input type="hidden" name="status" value={status} />
       <input type="hidden" name="dateMode" value={dateMode} />
       <input type="hidden" name="publishedAtManual" value={manualDate} />
 
+      <StudioBar href={forReview ? "/dosen/projects" : "/admin/projects"} section="Projects" title={title} save={forReview ? "Submit for review" : mode === "edit" ? "Save changes" : "Create project"} />
+
       <div className="admin2-editor-grid">
-        <div style={{ display: "flex", flexDirection: "column", gap: 24, minWidth: 0 }}>
-          <section className="admin2-section">
+        <div className="studio-canvas">
+          <section className="admin2-section studio-head">
             <div className="admin2-field">
               <label htmlFor="title">
                 Title<span className="req">*</span>
@@ -119,7 +122,7 @@ export function ProjectForm({
             )}
           </section>
 
-          <section className="admin2-section" style={{ padding: 0 }}>
+          <section className="admin2-section studio-body" style={{ padding: 0 }}>
             <div className="admin2-panel-toolbar" style={{ padding: "18px 28px" }}>
               <h2>Content</h2>
             </div>
@@ -130,19 +133,19 @@ export function ProjectForm({
           </section>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <section className="admin2-section pad-sm">
+        <StudioSide tabs={["details", "organise"]}>
+          <section data-tab="organise" className="admin2-section pad-sm">
             <h2>Categories</h2>
             <CategoryField kind="project" defaultValue={initial?.categories} />
           </section>
 
-          <section className="admin2-section pad-sm">
+          <section data-tab="organise" className="admin2-section pad-sm">
             <h2>Team members</h2>
             <p style={{ margin: "0 0 10px", fontSize: 13, color: "#5b6664" }}>Siapa yang mengerjakan ini. Karya ini akan tampil di profil mereka.</p>
             <TeamMemberPicker defaultValue={initial?.teamMembers} />
           </section>
 
-          <section className="admin2-section pad-sm">
+          <section data-tab="details" className="admin2-section pad-sm">
             <h2>Stage</h2>
             <div className="admin2-radio-group" role="radiogroup" aria-label="Status">
               {(["planned", "ongoing", "completed"] as const).map((s) => (
@@ -172,7 +175,7 @@ export function ProjectForm({
             )}
           </section>
 
-          <section className="admin2-section pad-sm">
+          <section data-tab="details" className="admin2-section pad-sm">
             <h2>Cover image</h2>
             <ImageUploadField name="image" label="" defaultValue={cover} onChangeUrl={setCover} hint="16:9 works best - PNG, JPG or WEBP" />
           </section>
@@ -202,10 +205,7 @@ export function ProjectForm({
             </ul>
           </section>
 
-          <button type="submit" className="admin2-btn" style={{ width: "100%", justifyContent: "center" }}>
-            {forReview ? "Submit for review" : mode === "edit" ? "Save changes" : "Create project"}
-          </button>
-        </div>
+        </StudioSide>
       </div>
     </form>
   );

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 
+import { StudioBar, StudioSide } from "@/components/admin/Studio";
 import { RichTextEditor } from "@/components/RichTextEditor";
 import { toast } from "@/lib/toast";
 
@@ -193,7 +194,7 @@ export function NewsForm({
   }
 
   return (
-    <form action={mode === "edit" ? updateAction : createAction}>
+    <form action={mode === "edit" ? updateAction : createAction} className="studio">
       {mode === "edit" && initial && <input type="hidden" name="id" value={initial._id} />}
       <input type="hidden" name="status" value={status} />
       <input type="hidden" name="dateMode" value={dateMode} />
@@ -201,9 +202,11 @@ export function NewsForm({
       <input type="hidden" name="tags" value={tags.join(",")} />
       <input type="hidden" name="image" value={cover} />
 
+      <StudioBar href={forReview ? "/dosen/news" : "/admin/news"} section="News" title={title} save={forReview ? "Submit for review" : mode === "edit" ? "Save changes" : "Save article"} />
+
       <div className="admin2-editor-grid">
-        <div style={{ display: "flex", flexDirection: "column", gap: 24, minWidth: 0 }}>
-          <section className="admin2-section">
+        <div className="studio-canvas">
+          <section className="admin2-section studio-head">
             <div className="admin2-field">
               <label htmlFor="title">
                 Headline<span className="req">*</span>
@@ -241,88 +244,8 @@ export function NewsForm({
             </div>
           </section>
 
-          <section className="admin2-section" style={{ padding: 0 }}>
-            <div className="admin2-panel-toolbar" style={{ padding: "20px 28px 0", borderBottom: 0 }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: 2, flexGrow: 1 }}>
-                <h2>How do you want to write this article?</h2>
-                <p style={{ margin: 0, fontSize: 14, color: "#5b6664" }}>
-                  {contentMode === "ai" ? "Answer 5W+1H and generate a draft, or switch to writing it yourself." : "Write the article body directly."}
-                </p>
-              </div>
-              <div className="admin2-radio-group" role="radiogroup" aria-label="Content mode" style={{ flexShrink: 0 }}>
-                <button type="button" className={contentMode === "ai" ? "active" : ""} onClick={() => setContentMode("ai")}>
-                  AI (5W+1H)
-                </button>
-                <button type="button" className={contentMode === "manual" ? "active" : ""} onClick={() => setContentMode("manual")}>
-                  Manual
-                </button>
-              </div>
-            </div>
 
-            {contentMode === "manual" &&
-              FIVE_W_1_H.map((f) => <input key={f.key} type="hidden" name={f.key} value={fields[f.key]} />)}
-            {contentMode === "manual" && <div style={{ height: 24 }} />}
-            {contentMode === "ai" && (
-              <>
-                <div className="admin2-panel-toolbar" style={{ padding: "20px 28px" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: 2, flexGrow: 1 }}>
-                    <h2>Story facts - 5W + 1H</h2>
-                    <p style={{ margin: 0, fontSize: 14, color: "#5b6664" }}>
-                      Answer the six questions. The draft below is assembled from your answers.
-                    </p>
-                    <p style={{ margin: "4px 0 0", fontSize: 13, color: "#5b6664" }}>
-                      <span className="req" style={{ marginLeft: 0 }}>*</span> wajib diisi (required)
-                    </p>
-                  </div>
-                  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
-                    <span style={{ fontSize: 13, fontWeight: 700 }}>{answeredCount} of 6 answered</span>
-                    <div style={{ width: 140, height: 6, borderRadius: 999, background: "#eeece6", overflow: "hidden" }}>
-                      <div style={{ width: `${(answeredCount / 6) * 100}%`, height: "100%", background: "#0e6b73", borderRadius: 999 }} />
-                    </div>
-                  </div>
-                </div>
-                <div className="admin2-5w1h-grid" style={{ padding: "0 28px 24px" }}>
-                  {FIVE_W_1_H.map((f) => {
-                    const isMissing = missing.includes(f.key);
-                    return (
-                      <div key={f.key} className="admin2-field">
-                        <label htmlFor={`w-${f.key}`}>
-                          <span className="admin2-5w1h-tag">{f.tag}</span>
-                          {f.label}
-                          <span className="req">*</span>
-                        </label>
-                        <textarea
-                          id={`w-${f.key}`}
-                          name={f.key}
-                          rows={3}
-                          placeholder={f.placeholder}
-                          className={isMissing ? "field-invalid" : undefined}
-                          aria-invalid={isMissing || undefined}
-                          value={fields[f.key]}
-                          onChange={(e) => {
-                            const value = e.target.value;
-                            setFields((st) => ({ ...st, [f.key]: value }));
-                            if (value.trim()) setMissing((m) => m.filter((k) => k !== f.key));
-                          }}
-                        />
-                        {isMissing && <span className="field-error">This field is required.</span>}
-                      </div>
-                    );
-                  })}
-                </div>
-                <div style={{ padding: "16px 28px", background: "#f7f6f2", borderTop: "1px solid #eeece6", display: "flex", alignItems: "center", gap: 16 }}>
-                  <span style={{ fontSize: 13, color: "#5b6664", flexGrow: 1 }}>
-                    Template mode - connect an LLM API key in <a href="/admin/chatbot/model">AI settings</a> to get fluent prose.
-                  </span>
-                  <button type="button" className="admin2-btn teal-outline" onClick={generateDraft}>
-                    Generate draft
-                  </button>
-                </div>
-              </>
-            )}
-          </section>
-
-          <section className="admin2-section" style={{ padding: 0 }}>
+          <section className="admin2-section studio-body" style={{ padding: 0 }}>
             <div className="admin2-panel-toolbar" style={{ padding: "18px 28px" }}>
               <h2>
                 Article body<span className="req">*</span>
@@ -339,16 +262,16 @@ export function NewsForm({
           </section>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <StudioSide tabs={["details", "organise", "story"]}>
           {forReview ? (
-            <section className="admin2-section pad-sm">
+            <section data-tab="details" className="admin2-section pad-sm">
               <h2>Publishing</h2>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "#5b6664" }}>
                 Your draft goes to the AILO admins for review. They may edit it before publishing.
               </p>
             </section>
           ) : (
-          <section className="admin2-section pad-sm">
+          <section data-tab="details" className="admin2-section pad-sm">
             <h2>Publishing</h2>
             <div className="admin2-radio-group" role="radiogroup" aria-label="Status" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
               {(["draft", "review", "published", "archived"] as const).map((s) => (
@@ -382,7 +305,7 @@ export function NewsForm({
           </section>
           )}
 
-          <section className="admin2-section pad-sm">
+          <section data-tab="organise" className="admin2-section pad-sm">
             <h2>Organize</h2>
             <div className="admin2-field">
               <label style={{ display: "flex", alignItems: "center" }}>
@@ -480,7 +403,7 @@ export function NewsForm({
             </div>
           </section>
 
-          <section className="admin2-section pad-sm">
+          <section data-tab="details" className="admin2-section pad-sm">
             <h2>Cover image</h2>
             <label htmlFor="cover" className="admin2-dropzone">
               {cover ? (
@@ -530,10 +453,87 @@ export function NewsForm({
             </ul>
           </section>
 
-          <button type="submit" className="admin2-btn" style={{ width: "100%", justifyContent: "center" }}>
-            {forReview ? "Submit for review" : mode === "edit" ? "Save changes" : "Save article"}
-          </button>
-        </div>
+          <section data-tab="story" className="admin2-section" style={{ padding: 0 }}>
+            <div className="admin2-panel-toolbar" style={{ padding: "20px 28px 0", borderBottom: 0 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 2, flexGrow: 1 }}>
+                <h2>How do you want to write this article?</h2>
+                <p style={{ margin: 0, fontSize: 14, color: "#5b6664" }}>
+                  {contentMode === "ai" ? "Answer 5W+1H and generate a draft, or switch to writing it yourself." : "Write the article body directly."}
+                </p>
+              </div>
+              <div className="admin2-radio-group" role="radiogroup" aria-label="Content mode" style={{ flexShrink: 0 }}>
+                <button type="button" className={contentMode === "ai" ? "active" : ""} onClick={() => setContentMode("ai")}>
+                  AI (5W+1H)
+                </button>
+                <button type="button" className={contentMode === "manual" ? "active" : ""} onClick={() => setContentMode("manual")}>
+                  Manual
+                </button>
+              </div>
+            </div>
+
+            {contentMode === "manual" &&
+              FIVE_W_1_H.map((f) => <input key={f.key} type="hidden" name={f.key} value={fields[f.key]} />)}
+            {contentMode === "manual" && <div style={{ height: 24 }} />}
+            {contentMode === "ai" && (
+              <>
+                <div className="admin2-panel-toolbar" style={{ padding: "20px 28px" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 2, flexGrow: 1 }}>
+                    <h2>Story facts - 5W + 1H</h2>
+                    <p style={{ margin: 0, fontSize: 14, color: "#5b6664" }}>
+                      Answer the six questions. The article body is assembled from your answers.
+                    </p>
+                    <p style={{ margin: "4px 0 0", fontSize: 13, color: "#5b6664" }}>
+                      <span className="req" style={{ marginLeft: 0 }}>*</span> wajib diisi (required)
+                    </p>
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
+                    <span style={{ fontSize: 13, fontWeight: 700 }}>{answeredCount} of 6 answered</span>
+                    <div style={{ width: 140, height: 6, borderRadius: 999, background: "#eeece6", overflow: "hidden" }}>
+                      <div style={{ width: `${(answeredCount / 6) * 100}%`, height: "100%", background: "#0e6b73", borderRadius: 999 }} />
+                    </div>
+                  </div>
+                </div>
+                <div className="admin2-5w1h-grid" style={{ padding: "0 28px 24px" }}>
+                  {FIVE_W_1_H.map((f) => {
+                    const isMissing = missing.includes(f.key);
+                    return (
+                      <div key={f.key} className="admin2-field">
+                        <label htmlFor={`w-${f.key}`}>
+                          <span className="admin2-5w1h-tag">{f.tag}</span>
+                          {f.label}
+                          <span className="req">*</span>
+                        </label>
+                        <textarea
+                          id={`w-${f.key}`}
+                          name={f.key}
+                          rows={3}
+                          placeholder={f.placeholder}
+                          className={isMissing ? "field-invalid" : undefined}
+                          aria-invalid={isMissing || undefined}
+                          value={fields[f.key]}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setFields((st) => ({ ...st, [f.key]: value }));
+                            if (value.trim()) setMissing((m) => m.filter((k) => k !== f.key));
+                          }}
+                        />
+                        {isMissing && <span className="field-error">This field is required.</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+                <div style={{ padding: "16px 28px", background: "#f7f6f2", borderTop: "1px solid #eeece6", display: "flex", alignItems: "center", gap: 16 }}>
+                  <span style={{ fontSize: 13, color: "#5b6664", flexGrow: 1 }}>
+                    Template mode - connect an LLM API key in <a href="/admin/chatbot/model">AI settings</a> to get fluent prose.
+                  </span>
+                  <button type="button" className="admin2-btn teal-outline" onClick={generateDraft}>
+                    Generate draft
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+        </StudioSide>
       </div>
     </form>
   );
