@@ -80,35 +80,27 @@ export default async function AdminMessagesPage({
             on the public site. Opening one marks it as read, and replies go out by email.
           </p>
         </div>
-      </div>
-
-      <section className="admin2-fill" style={{ background: "#fff", border: "1px solid #e3e1da", borderRadius: 16, overflow: "hidden", display: "flex", minHeight: 0 }}>
-        <div style={{ width: 380, flexShrink: 0, borderRight: "1px solid #eeece6", display: "flex", flexDirection: "column", minHeight: 0 }}>
-          <form action="/admin/messages" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12, borderBottom: "1px solid #eeece6" }}>
-            <input type="hidden" name="tab" value={currentTab} />
-            <input type="search" name="q" defaultValue={q} aria-label="Search messages" placeholder="Search name, email, subject…" style={{ height: 42 }} />
-          </form>
-          <div style={{ display: "flex", gap: 4, padding: "0 16px 16px", borderBottom: "1px solid #eeece6", flexWrap: "wrap" }}>
+        <div className="admin2-stage-tools">
+          <div className="admin2-tabs">
             {TABS.map((t) => (
               <Link
                 key={t}
                 href={`/admin/messages?tab=${t}${q ? `&q=${q}` : ""}`}
-                style={{
-                  height: 34,
-                  padding: "0 12px",
-                  borderRadius: 8,
-                  background: currentTab === t ? "#e3f1f1" : "transparent",
-                  color: currentTab === t ? "#0b454c" : "#4e5957",
-                  fontSize: 13,
-                  fontWeight: currentTab === t ? 700 : 600,
-                  display: "flex",
-                  alignItems: "center",
-                }}
+                className={`admin2-tab${currentTab === t ? " active" : ""}`}
               >
                 {t === "all" ? "All" : STATUS_LABEL[t]} {counts[t]}
               </Link>
             ))}
           </div>
+          <form action="/admin/messages" className="admin2-search">
+            <input type="hidden" name="tab" value={currentTab} />
+            <input type="search" name="q" defaultValue={q} aria-label="Search messages" placeholder="Search name, email, subject…" style={{ height: 42 }} />
+          </form>
+        </div>
+      </div>
+
+      <section className="admin2-fill" style={{ background: "#fff", border: "1px solid #e3e1da", borderRadius: 16, overflow: "hidden", display: "flex", minHeight: 0 }}>
+        <div style={{ width: 380, flexShrink: 0, borderRight: "1px solid #eeece6", display: "flex", flexDirection: "column", minHeight: 0 }}>
 
           <div style={{ flexGrow: 1, overflowY: "auto" }}>
             {filtered.length === 0 && (

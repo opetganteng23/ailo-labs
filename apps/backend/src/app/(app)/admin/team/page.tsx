@@ -54,9 +54,8 @@ export default async function AdminTeamPage({ searchParams }: { searchParams: Pr
             Add member
           </Link>
         </div>
-      </div>
-
-      <div className="admin2-tabs" style={{ marginBottom: 20 }}>
+        <div className="admin2-stage-tools">
+      <div className="admin2-tabs">
         <Link href="/admin/team" className={`admin2-tab${category ? "" : " active"}`}>
           All <span className="count">{counts.All}</span>
         </Link>
@@ -66,6 +65,9 @@ export default async function AdminTeamPage({ searchParams }: { searchParams: Pr
           </Link>
         ))}
       </div>
+        </div>
+      </div>
+
 
       <div className="gal gal-team">
         {items.map((item) => {

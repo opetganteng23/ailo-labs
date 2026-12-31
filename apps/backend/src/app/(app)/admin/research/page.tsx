@@ -87,10 +87,7 @@ export default async function AdminResearchPage({
             New research
           </Link>
         </div>
-      </div>
-
-      <section className="admin2-panel">
-        <div className="admin2-panel-toolbar">
+        <div className="admin2-stage-tools">
           <div className="admin2-tabs">
             {STATUSES.map((s) => (
               <Link key={s} href={`/admin/research?status=${s}${sort ? `&sort=${sort}` : ""}${viewParam ? `&view=${viewParam}` : ""}`} className={`admin2-tab${current === s ? " active" : ""}`}>
@@ -111,6 +108,9 @@ export default async function AdminResearchPage({
             <input type="search" name="q" placeholder="Search…" defaultValue={q} />
           </form>
         </div>
+      </div>
+
+      <section className="admin2-panel">
 
         {isBoard ? (
           <StatusBoard columns={boardColumns} />

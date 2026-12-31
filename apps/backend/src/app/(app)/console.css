@@ -394,3 +394,15 @@ main:has(.dash) > .stage-fig { top: 18px; width: 42%; height: calc(max(400px, 54
 .desk-checks input { width: 18px; height: 18px; accent-color: #00809d; }
 @media (max-width: 1200px) { .desk-review { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr); } }
+
+/* List filters on the stage, above the paper edge. */
+.admin2-header > .admin2-stage-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; margin-top: 18px; }
+.admin2-stage-tools .admin2-tabs { background: #ffffff1c; }
+.admin2-stage-tools .admin2-tab { color: #fff; }
+.admin2-stage-tools .admin2-tab:not(.active):hover { background: #ffffff26; }
+.admin2-stage-tools .admin2-tab.active { background: #fff !important; color: var(--deep) !important; }
+.admin2-stage-tools .admin2-search { margin-left: auto; }
+.admin2-stage-tools input, .admin2-stage-tools select { color: #15201f; }
+.admin2-stage-tools .admin2-btn.outline { background: transparent; border-color: #ffffff80; color: #fff; }
+@media (max-width: 900px) { .admin2-stage-tools .admin2-search { margin-left: 0; width: 100%; } }
+.admin2-stage-tools .admin2-tab:not(.active) .count { color: #b9d7dd; }

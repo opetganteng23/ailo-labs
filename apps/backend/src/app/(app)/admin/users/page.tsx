@@ -62,11 +62,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
             Add user
           </Link>
         </div>
-      </div>
-
-      <div className="admin2-split-320 admin2-fill">
-        <section className="admin2-panel" style={{ display: "flex", flexDirection: "column" }}>
-          <div className="admin2-panel-toolbar" style={{ flexShrink: 0 }}>
+        <div className="admin2-stage-tools">
             <div className="admin2-tabs">
               {TABS.map((t) => (
                 <Link key={t} href={`/admin/users?tab=${t}`} className={`admin2-tab${currentTab === t ? " active" : ""}`}>
@@ -82,7 +78,11 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
               </svg>
               <input type="search" name="q" placeholder="Search name or email…" defaultValue={q} />
             </form>
-          </div>
+        </div>
+      </div>
+
+      <div className="admin2-split-320 admin2-fill">
+        <section className="admin2-panel" style={{ display: "flex", flexDirection: "column" }}>
 
           <div className="admin2-table-head" style={{ gridTemplateColumns: "minmax(0, 1fr) 160px 96px", flexShrink: 0 }}>
             <span>USER</span>

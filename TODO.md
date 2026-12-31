@@ -15,8 +15,8 @@ Sumber: `AILO_Evaluasi_Menyeluruh_dan_Rencana_Perbaikan.md` (evaluasi 30 Sep 202
 - [x] Tes booking lab untuk satu alat: berhasil, tidak ada perubahan kode (lokal: kirim, setujui, jam yang sama terkunci, bentrok ditolak API)
 - [x] Admin: editor layar penuh (News, Projects, Research, Services; admin dan dosen). Diuji lokal: screenshot 1440 dan 390, simpan artikel baru tersimpan ke database. Belum dicek di live.
 - [x] Admin: meja periksa member dengan kartu. Diuji lokal: kartu mengikuti centang/kategori/tanggal, approve berhasil (1440), tampilan 390. Belum dicek di live.
-- [~] Admin: filter pindah ke bagian atas halaman
-- [ ] Booking pass dan verifikasi kartu dengan gaya baru
+- [x] Admin: filter pindah ke bagian atas halaman (News, Research, Users, Bookings, Team, Messages, Members). Diuji lokal: screenshot 1440 dan 390. Belum dicek di live.
+- [~] Booking pass dan verifikasi kartu dengan gaya baru
 
 ## HTML interaktif di Project/Service/News/Research, tanpa iframe (31 Okt)
 - [~] Permintaan user: mode HTML di editor harus benar-benar interaktif (contoh: halaman mockup di folder Edulyfe EPTA / Edulyfe-english: tombol, input, onclick, script), untuk admin DAN dosen, langsung di halaman (bukan iframe). Temuan: skrip admin sudah disimpan bertanda tangan dan dijalankan terlingkup, tetapi sanitizer membuang button/input/form/select/textarea, atribut onclick dan svg, sehingga skripnya tidak punya elemen untuk dikendalikan; pesan di editor juga menyesatkan.

@@ -109,11 +109,7 @@ export default async function AdminMembersPage({
             Export CSV
           </a>
         </div>
-      </div>
-
-      <div className="desk admin2-fill">
-        <section className="admin2-panel" style={{ display: "flex", flexDirection: "column" }}>
-          <div className="admin2-panel-toolbar" style={{ padding: "14px 16px" }}>
+        <div className="admin2-stage-tools">
             <div className="admin2-tabs">
               {STATUSES.map((s) => (
                 <Link key={s} href={`/admin/members?status=${s}`} className={`admin2-tab${current === s ? " active" : ""}`} style={current === s ? { background: "#fdebd7", color: "#5e3509" } : undefined}>
@@ -127,7 +123,11 @@ export default async function AdminMembersPage({
               {currentFaculty && <input type="hidden" name="faculty" value={currentFaculty} />}
               <input type="search" name="q" placeholder="Search…" defaultValue={q} style={{ width: 180, height: 38, paddingLeft: 12 }} />
             </form>
-          </div>
+        </div>
+      </div>
+
+      <div className="desk admin2-fill">
+        <section className="admin2-panel" style={{ display: "flex", flexDirection: "column" }}>
 
           {(Object.values(levelCounts).some((n) => n > 0) || Object.values(facultyCounts).some((n) => n > 0)) && (
             <div style={{ display: "flex", flexDirection: "column", gap: 6, padding: "0 16px 14px", borderBottom: "1px solid #eeece6" }}>

@@ -76,16 +76,7 @@ export default async function AdminBookingsPage({
             Export CSV
           </a>
         </div>
-      </div>
-
-      <WeekCalendar
-        monday={monday}
-        items={weekItems}
-        href={(w) => `/admin/bookings?week=${w}${currentStatus === "all" ? "" : `&status=${currentStatus}`}${lab ? `&lab=${lab}` : ""}${from ? `&from=${from}` : ""}`}
-      />
-
-      <section className="admin2-panel" style={{ flexGrow: 1, display: "flex", flexDirection: "column" }}>
-        <form className="admin2-panel-toolbar">
+        <form className="admin2-stage-tools">
           <div className="admin2-tabs">
             {STATUSES.map((s) => (
               <Link
@@ -111,6 +102,15 @@ export default async function AdminBookingsPage({
             Apply
           </button>
         </form>
+      </div>
+
+      <WeekCalendar
+        monday={monday}
+        items={weekItems}
+        href={(w) => `/admin/bookings?week=${w}${currentStatus === "all" ? "" : `&status=${currentStatus}`}${lab ? `&lab=${lab}` : ""}${from ? `&from=${from}` : ""}`}
+      />
+
+      <section className="admin2-panel" style={{ flexGrow: 1, display: "flex", flexDirection: "column" }}>
 
         <div className="admin2-table-head" style={{ gridTemplateColumns: "minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) 130px 200px" }}>
           <span>BORROWER</span>

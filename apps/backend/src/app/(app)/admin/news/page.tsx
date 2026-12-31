@@ -78,10 +78,7 @@ export default async function AdminNewsPage({ searchParams }: { searchParams: Pr
             Categories
           </Link>
         </div>
-      </div>
-
-      <section className="admin2-panel">
-        <div className="admin2-panel-toolbar">
+        <div className="admin2-stage-tools">
           <div className="admin2-tabs">
             {STATUSES.map((s) => (
               <Link key={s} href={`/admin/news?status=${s}${sort ? `&sort=${sort}` : ""}${viewParam ? `&view=${viewParam}` : ""}`} className={`admin2-tab${current === s ? " active" : ""}`}>
@@ -102,6 +99,9 @@ export default async function AdminNewsPage({ searchParams }: { searchParams: Pr
             <input type="search" name="q" placeholder="Search articles…" defaultValue={q} />
           </form>
         </div>
+      </div>
+
+      <section className="admin2-panel">
 
         {isBoard ? (
           <StatusBoard columns={boardColumns} />
