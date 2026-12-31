@@ -39,7 +39,7 @@ const campusDots = (() => {
       c.fillStyle = '#fff'; c.fill(new Path2D('M0 16L8 18V31Q8 39 15 39Q22 39 22 31V18L30 16V32Q30 49 15 49Q0 49 0 32Z')); c.restore();
       c.font = '600 14px Poppins, sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText('Telkom University', 74, 38);
     },
-    bandung: c => { c.font = '700 12.5px Poppins, sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('REKTORAT', 118, 75); },
+    bandung: c => { c.font = '700 12.5px Poppins, sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(window.t('REKTORAT'), 118, 75); },
   };
   const RING = { jakarta: [120, 108], bandung: [118, 104] };
   return dotMorph({ W, H, ST, TONE, SHAPE, NAMES, SIGN, RING, GAP: { bandung: [79, 51, 78, 12] } });

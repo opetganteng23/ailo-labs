@@ -45,7 +45,7 @@ if ($('#l1') && LABS.length) {
   const taken = (d, h) => { const a = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h), b = new Date(+a + 36e5); return busy.some(x => x.status === 'approved' && (!dev || !x.device || x.device === dev) && new Date(x.startDateTime) < b && new Date(x.endDateTime) > a); };
   const past = (d, h) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), h) <= new Date();
 
-  const long = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const long = d => d.toLocaleDateString(window.SITE_LANG === 'id' ? 'id-ID' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   const sessions = () => picked.reduce((r, h) => { const l = r.at(-1); l && l[1] === h ? l[1] = h + 1 : r.push([h, h + 1]); return r; }, []);
   const hours = () => {
     $('#day').textContent = day ? long(day) : 'Pick a day first';
@@ -53,13 +53,13 @@ if ($('#l1') && LABS.length) {
     $('#hrs').innerHTML = HOURS.map(h => { const off = !day || taken(day, h) || past(day, h); return `<button type="button" class="${h < 12 ? 'am' : h < 15 ? 'mid' : 'pm'}" data-h="${h}" aria-pressed="${picked.includes(h)}" ${off ? 'disabled' : ''}>${pad(h)}:00</button>`; }).join('');
     // Jam yang tidak berurutan ditulis sebagai beberapa sesi.
     const runs = sessions();
-    $('#p-lab').textContent = LABS[lab].name; $('#send').textContent = bk.hidden ? 'Continue' : 'Send booking request'; $('#p-date').textContent = day ? day.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not chosen';
+    $('#p-lab').textContent = LABS[lab].name; $('#send').textContent = bk.hidden ? 'Continue' : 'Send booking request'; $('#p-date').textContent = day ? day.toLocaleDateString(window.SITE_LANG === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not chosen';
     $('#p-time').textContent = runs.map(([a, b]) => `${pad(a)}:00–${pad(b)}:00`).join(', ') || 'Not chosen'; $('#p-dur').textContent = picked.length ? `${picked.length} ${picked.length > 1 ? 'hours' : 'hour'}` : 'Not chosen';
     $('#send').disabled = !(day && picked.length);
   };
   const month = () => {
     const y = view.getFullYear(), m = view.getMonth(), n = new Date(y, m + 1, 0).getDate(), lead = (view.getDay() + 6) % 7;
-    $('#month').textContent = view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    $('#month').textContent = view.toLocaleDateString(window.SITE_LANG === 'id' ? 'id-ID' : 'en-GB', { month: 'long', year: 'numeric' });
     $('#mprev').disabled = y === now.getFullYear() && m === now.getMonth();
     $('#cal').innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<small>${d}</small>`).join('') + '<i></i>'.repeat(lead) + Array.from({ length: n }, (_, i) => {
       const d = new Date(y, m, i + 1), full = HOURS.every(h => taken(d, h));

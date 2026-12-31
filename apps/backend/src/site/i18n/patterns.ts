@@ -1,0 +1,56 @@
+/** Text with values in it: [pattern, replacement]. `$1` keeps a value, `{1}` translates it too. */
+const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec";
+const ID_DATES: [string, string][] = [
+  [`^(\\d{1,2}) (${MONTHS}) (\\d{4})$`, "$1 {2} $3"],
+  [`^(${MONTHS}) (\\d{4})$`, "{1} $2"],
+];
+
+export const TO_ID: [string, string][] = [
+  ...ID_DATES,
+  ["^(\\d+) results$", "$1 hasil"],
+  ["^(\\d+) people$", "$1 orang"],
+  ["^\\((\\d+) people\\)$", "($1 orang)"],
+  ["^All (\\d+) projects$", "Semua $1 proyek"],
+  ["^Show all (\\d+)$", "Tampilkan semua ($1)"],
+  ["^(\\d+) more$", "$1 lainnya"],
+  ["^(\\d+) more topics$", "$1 topik lagi"],
+  ["^(\\d+)–(\\d+) of (\\d+)$", "$1–$2 dari $3"],
+  ["^(\\d+) of (\\d+)$", "$1 dari $2"],
+  ["^Page (\\d+) of (\\d+)$", "Halaman $1 dari $2"],
+  ["^Page (\\d+) of (\\d+) · (\\d+) results$", "Halaman $1 dari $2 · $3 hasil"],
+  ["^Page (\\d+) of (\\d+) · (\\d+) earlier articles$", "Halaman $1 dari $2 · $3 berita sebelumnya"],
+  ["^Opening the book (\\d+)%$", "Membuka buku $1%"],
+  ["^Open project (.+)$", "Buka proyek $1"],
+  ["^See details: (.+)$", "Lihat rincian: {1}"],
+  ["^Room for (\\d+) people$", "Muat $1 orang"],
+  ["^Add “(.+)”$", "Tambah “$1”"],
+  ["^Fill in the (.+) first\\.$", "Isi dulu kolom $1."],
+  ["^Our team will review it\\. The result, and your member card once approved, will be sent to (.+)\\.$", "Tim kami akan memeriksanya. Hasilnya, dan kartu member jika disetujui, dikirim ke $1."],
+  ["^The AILO team will reply to (.+)\\.$", "Tim AILO akan membalas ke $1."],
+  ["^The lab admin will review it\\. Once it is approved, an email with your access QR goes to (.+)\\. The QR only works during the time you booked\\.$", "Admin lab akan memeriksanya. Setelah disetujui, email berisi QR akses dikirim ke $1. QR hanya berlaku pada jam yang Anda pesan."],
+  ["^The request letter did not upload\\. (.+)$", "Surat permohonan gagal diunggah. {1}"],
+  ["^Your (.+) did not upload\\. (.+)$", "Unggahan $1 gagal. {2}"],
+  ["^(.+) was sent\\. (.+) was not\\.$", "$1 sudah terkirim. $2 belum."],
+  ["^(\\d+) hours?$", "$1 jam"],
+  ["^Target: (\\d+) publications (.+)$", "Target: $1 publikasi $2"],
+];
+
+export const TO_EN: [string, string][] = [
+  ["^(\\d+) menit baca$", "$1 min read"],
+  ["^Target: (\\d+) publikasi (.+)$", "Target: $1 publications $2"],
+  ["^Target: (\\d+) prototipe (.+)$", "Target: $1 prototypes $2"],
+  ["^Ukuran huruf (\\d+)%$", "Text size $1%"],
+  ["^(\\d+)-(\\d+) dari (\\d+) publikasi$", "$1-$2 of $3 publications"],
+  ["^(\\d+) publikasi, terbaru di cincin terdalam$", "$1 publications, newest in the inner ring"],
+  ["^(\\d+) rekan dengan minat (.+)$", "$1 colleagues interested in $2"],
+  ["^(\\d+) rekan terhubung lewat minat riset$", "$1 colleagues connected by research interests"],
+  ["^(\\d+) sitasi Scopus$", "$1 Scopus citations"],
+  ["^(\\d+) dari (\\d+)$", "$1 of $2"],
+  ["^Anggota lain di (.+)$", "Other members in {1}"],
+  ["^Rekan dengan minat (.+)$", "Colleagues interested in $1"],
+  ["^Lihat di (.+)$", "View on $1"],
+  ["^Angkatan (.+)$", "Class of $1"],
+  ["^Hapus (.+)$", "Remove $1"],
+  ["^(\\d+) (\\S+) layanan$", "$1 $2 services"],
+  ["^(\\d+) (\\S+) (\\S+) buku$", "$1 $2 $3 books"],
+];

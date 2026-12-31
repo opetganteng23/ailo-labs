@@ -56,3 +56,7 @@ html:not(.has-books) :is(#books,a[href="#books"],a[href="/books"]){display:none!
 .rte-bleed .reading{outline:3px solid #f3712166;outline-offset:4px;border-radius:4px}
 @media(max-width:900px){.page.a.nofig{padding-top:24px}}
 .p-nav{flex-wrap:nowrap}.p-dots{flex-wrap:wrap}
+
+/* language switch */
+.tools .lang{flex:none;min-width:40px;height:36px;padding:0 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:600 12px/1 Poppins,sans-serif;letter-spacing:.06em;cursor:pointer;opacity:.85}
+.tools .lang:hover,.tools .lang:focus-visible{opacity:1;background:rgba(127,127,127,.14)}

@@ -72,7 +72,7 @@ const REST = [
   const NOTE = [['3 area riset', 'terjalin menjadi satu arah'], ['2025–26', 'Rujukan nasional SAFE AI'], ['2032', 'Pusat unggulan global SAFE AI'],
     ['Artificial Intelligence', 'Riset AI yang aman, akuntabel, adil, dan dapat dijelaskan.'],
     ['Applied Machine Learning', 'Model menjadi solusi siap pakai bagi industri, layanan publik, dan pendidikan.'],
-    ['Cyber Security & Quantum-Safe', 'Mengamankan sistem AI dan menyiapkan kriptografi tahan-kuantum.']];
+    ['Cyber Security & Quantum-Safe', 'Mengamankan sistem AI dan menyiapkan kriptografi tahan-kuantum.']].map(pair => pair.map(window.t));
   const rnd = Array.from({ length: N }, (_, i) => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); });
   // Bentuk: 0 benang, 1 Indonesia, 2 dunia, 3-5 simbol area. Urutan otomatis menampilkan satu simbol per putaran.
   const T = [2.6, 6, 5.5, 4.6], ease = e => e * e * (3 - 2 * e);

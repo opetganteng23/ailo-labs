@@ -1,5 +1,6 @@
 import { safeHref } from "@/lib/teamWorks";
 import { getPartners } from "@/site/data";
+import { getT } from "@/site/i18n/server";
 import { Shell } from "@/site/Shell";
 
 export const dynamic = "force-dynamic";
@@ -7,19 +8,19 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Partners", description: "Institutions and companies AILO works with on research, education and applied projects." };
 
 export default async function PartnersPage() {
-  const partners = await getPartners();
+  const [partners, t] = await Promise.all([getPartners(), getT()]);
   return (
     <Shell css={["base/inner", "base/halves", "base/forms"]}>
       <main id="main">
         <section className="top">
           <div className="wrap">
-            <h1>Our partners</h1>
-            <p className="under">Institutions and companies AILO works with on research, education and applied projects.</p>
+            <h1>{t("Our partners")}</h1>
+            <p className="under">{t("Institutions and companies AILO works with on research, education and applied projects.")}</p>
           </div>
         </section>
         <section className="page">
           <div className="wrap">
-            {partners.length === 0 && <p>Our partners will appear here soon.</p>}
+            {partners.length === 0 && <p>{t("Our partners will appear here soon.")}</p>}
             <ul className="allies">
               {partners.map((p, i) => {
                 const href = safeHref(p.link);

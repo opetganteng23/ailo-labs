@@ -1,19 +1,10 @@
-import fs from "node:fs";
-import path from "node:path";
-
 import type { ReactNode } from "react";
 
 import { getContact, hasBooks } from "./data";
 import { esc } from "./esc";
+import { getLang, translateHtml, translator } from "./i18n/server";
+import { VERSION } from "./version";
 
-/** Changes with every build, so browsers can keep the page scripts and styles for good and still get new ones after a deploy. */
-const VERSION = (() => {
-  try {
-    return fs.readFileSync(path.join(process.cwd(), ".next", "BUILD_ID"), "utf8").trim();
-  } catch {
-    return "dev";
-  }
-})();
 const asset = (file: string) => `/site/${file}?v=${VERSION}`;
 
 const NAV: [string, string][] = [
@@ -49,6 +40,9 @@ function constants(data: Record<string, unknown>): string {
     .join("\n");
 }
 
+const chat = (data: Record<string, unknown>, t: (s: string) => string) =>
+  Array.isArray(data.CHAT) ? { CHAT: (data.CHAT as string[][]).map((pair) => pair.map(t)), CHAT_HELLO: t(String(data.CHAT_HELLO)) } : {};
+
 const LOGOS = `<img src="/logo-telkomu.png" alt="Telkom University" class="telu"><img src="/logo-horizontal-white.png" alt="AILO" class="ailo">`;
 
 export const homeNav = (panels: Set<string>) =>
@@ -71,14 +65,18 @@ export type ShellProps = {
 
 /** Header, footer, styles and scripts around every public page. */
 export async function Shell({ active, css = [], js = [], data = {}, links = [], home, children }: ShellProps) {
-  const [contact, books] = await Promise.all([getContact(), hasBooks()]);
+  const [contact, books, lang] = await Promise.all([getContact(), hasBooks(), getLang()]);
+  const t = translator(lang);
+  const say = (html: string) => translateHtml(html, lang);
+  const other = lang === "id" ? "en" : "id";
+  const toggle = `<button type="button" class="lang" data-setlang="${other}" data-no-t lang="${other}" aria-label="${other === "id" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}">${other.toUpperCase()}</button>`;
   const nav = NAV.filter(([, href]) => href !== "/books" || books)
     .map(([label, href]) => `<a href="${href}"${href === active ? ' aria-current="page"' : ""}>${label}</a>`)
     .join("");
   const header = home
     ? `<a class="brand" href="#top" aria-label="AILO home">${LOGOS}</a><nav aria-label="Main">${home.nav}<i id="nav-mark" aria-hidden="true"></i></nav>
-  <div class="tools"><button class="icon" id="open-search" type="button" aria-label="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><a class="btn ghost" href="#join">Join AILO</a><a class="btn" href="/contact">Contact us</a><button class="icon burger" id="open-menu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div>`
-    : `<a class="brand" href="/" aria-label="AILO home">${LOGOS}</a><nav aria-label="Main">${nav}</nav><div class="tools"><button type="button" class="motion">Pause motion</button></div>`;
+  <div class="tools">${toggle}<button class="icon" id="open-search" type="button" aria-label="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><a class="btn ghost" href="#join">Join AILO</a><a class="btn" href="/contact">Contact us</a><button class="icon burger" id="open-menu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div>`
+    : `<a class="brand" href="/" aria-label="AILO home">${LOGOS}</a><nav aria-label="Main">${nav}</nav><div class="tools">${toggle}<button type="button" class="motion">Pause motion</button></div>`;
   const year = new Date().getFullYear();
   const bigFooter = `<div class="wrap"><div class="f-grid">
       <div><img class="f-logo" loading="lazy" src="/logo-horizontal-white.png" alt="AILO"><p>AI Learning For Optimization, a Center of Excellence under Telkom University, Bandung.</p></div>
@@ -95,9 +93,9 @@ export async function Shell({ active, css = [], js = [], data = {}, links = [], 
       ))}
       {books && <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('has-books')" }} />}
       <a className="skip" href="#main">
-        Skip to content
+        {t("Skip to content")}
       </a>
-      <header id="top-bar" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: header }} />
+      <header id="top-bar" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: say(header) }} />
       {children}
       {links.length > 0 && (
         <noscript>
@@ -110,9 +108,9 @@ export async function Shell({ active, css = [], js = [], data = {}, links = [], 
           </ul>
         </noscript>
       )}
-      <footer className={home ? undefined : "slim"} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: home ? bigFooter : slimFooter }} />
-      {home && <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: home.overlays }} />}
-      <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: constants({ TEAM: [], ...data }) }} />
+      <footer className={home ? undefined : "slim"} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: say(home ? bigFooter : slimFooter) }} />
+      {home && <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: say(home.overlays) }} />}
+      <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: constants({ TEAM: [], ...data, ...chat(data, t) }) }} />
       {["core/util", ...js].map((file) => (
         <script key={file} src={asset(`js/${file}.js`)} defer />
       ))}
@@ -121,6 +119,6 @@ export async function Shell({ active, css = [], js = [], data = {}, links = [], 
 }
 
 /** A page body written as markup and filled in by its script. */
-export function Markup({ html }: { html: string }) {
-  return <main id="main" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />;
+export async function Markup({ html }: { html: string }) {
+  return <main id="main" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: translateHtml(html, await getLang()) }} />;
 }

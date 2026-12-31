@@ -10,6 +10,14 @@ Sumber: `AILO_Evaluasi_Menyeluruh_dan_Rencana_Perbaikan.md` (evaluasi 30 Sep 202
   - Belum dari prototype: editor "studio" layar penuh, meja periksa member dengan kartu hidup, filter di panggung atas (fungsi lamanya tetap ada dengan gaya baru).
   - Verifikasi lokal (MongoDB uji): typecheck, lint, build lolos; Playwright 1440 + 390 semua halaman publik, admin, dosen, login; alur form, approve booking, toggle editorLayout. Belum dicek di live.
 
+## Selesaikan sisa redesign (31 Des, "selesaikan semua, teks web bisa en bisa id")
+- [x] Situs publik dua bahasa dengan tombol EN / ID (cookie `lang`, default mengikuti bahasa browser). Teks antarmuka dan halaman rancangan diterjemahkan (`src/site/i18n`); isi yang ditulis di CMS tetap dalam bahasa aslinya. Diuji lokal: Playwright semua halaman publik ID dan EN, tombol ganti di 1440 dan 390. Belum dicek di live.
+- [ ] Tes booking lab untuk satu alat
+- [ ] Admin: editor layar penuh
+- [ ] Admin: meja periksa member dengan kartu
+- [ ] Admin: filter pindah ke bagian atas halaman
+- [ ] Booking pass dan verifikasi kartu dengan gaya baru
+
 ## HTML interaktif di Project/Service/News/Research, tanpa iframe (31 Okt)
 - [~] Permintaan user: mode HTML di editor harus benar-benar interaktif (contoh: halaman mockup di folder Edulyfe EPTA / Edulyfe-english: tombol, input, onclick, script), untuk admin DAN dosen, langsung di halaman (bukan iframe). Temuan: skrip admin sudah disimpan bertanda tangan dan dijalankan terlingkup, tetapi sanitizer membuang button/input/form/select/textarea, atribut onclick dan svg, sehingga skripnya tidak punya elemen untuk dikendalikan; pesan di editor juga menyesatkan.
   - Rencana: sanitizer trusted mengizinkan kontrol form + svg + data-*; atribut on* diangkat jadi kode yang ikut ditandatangani (satu lingkup dengan skrip); dosen (htmlTrusted) boleh menulis skrip tetapi tersimpan sebagai `pending` (tidak jalan) sampai admin menyimpan/menyetujui (tanda tangan dibuat saat admin menyimpan); pratinjau admin tidak menjalankan skrip pending; pesan editor diperbarui.
