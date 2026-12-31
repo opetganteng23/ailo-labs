@@ -30,3 +30,4 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done · `[!]` blocked / 
 - Public site: `apps/backend/src/app/(site)` (routes), `src/site` (markup, CMS loaders, designed content in `curated/`), `public/site/css` and `public/site/js` (plain CSS and classic scripts, no bundler). Page data reaches the scripts as globals from `Shell`.
 - Admin, lecturer and sign-in pages: `src/app/(app)`; the look is in `console.css` on top of `globals.css`.
 - Four projects and the services with a designed page show `src/site/curated/*.json` instead of their editor content, until "Show the content below on the public page" is ticked in the admin.
+- Public pages are English and Indonesian. Interface and designed text is in `apps/backend/src/site/i18n/pairs.json` (`[en, id]`, text with values in `patterns.ts`): add a pair when you add text to a public page. CMS-written text stays in its own language; mark React-rendered CMS text `data-no-t`.

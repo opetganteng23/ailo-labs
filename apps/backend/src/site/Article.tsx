@@ -95,7 +95,7 @@ export async function Article(a: ArticleProps) {
             <a key={p.slug} className="mini" href={`/projects/${p.slug}`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- same optimizer address as the page scripts use */}
               <img src={pic(p.img, 640)} alt="" loading="lazy" />
-              <span>{p.name}</span>
+              <span data-no-t>{p.name}</span>
             </a>
           ))}
         </section>
@@ -111,7 +111,7 @@ export async function Article(a: ArticleProps) {
                   <img src={pic(m[1], 128)} alt="" loading="lazy" />
                   <span>
                     {cutName(m[2])}
-                    <small>{m[3]}</small>
+                    <small>{t(m[3])}</small>
                   </span>
                 </a>
               </li>
@@ -163,8 +163,8 @@ export async function Article(a: ArticleProps) {
                 <a className="tag" href={a.tag.href}>
                   {t(a.tag.label)}
                 </a>
-                <h1 lang="id">{a.title}</h1>
-                {a.summary && (a.kind !== "news" || wide) && <p className="sum" lang="id">{a.summary}</p>}
+                <h1 lang="id" data-no-t>{a.title}</h1>
+                {a.summary && (a.kind !== "news" || wide) && <p className="sum" lang="id" data-no-t>{a.summary}</p>}
                 <p className="meta">{[...a.meta, wide ? "" : `${minutes} menit baca`].filter(Boolean).map((x) => t(x)).join(" · ")}</p>
               </div>
               {cover && (
@@ -185,9 +185,9 @@ export async function Article(a: ArticleProps) {
           ) : (
             <div className={cover ? "page a" : "page a nofig"}>
               <div className="wrap art">
-                {a.content ? <div lang="id" style={{ display: "contents" }}>
+                {a.content ? <div lang="id" data-no-t style={{ display: "contents" }}>
                   <RichContent className="text rte-body" html={renderRichText(a.content)} />
-                </div> : <div className="text" lang="id">{a.summary && <p>{a.summary}</p>}</div>}
+                </div> : <div className="text" lang="id" data-no-t>{a.summary && <p>{a.summary}</p>}</div>}
                 <aside className="rail2">{tools}</aside>
               </div>
             </div>

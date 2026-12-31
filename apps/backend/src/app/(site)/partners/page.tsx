@@ -21,7 +21,7 @@ export default async function PartnersPage() {
         <section className="page">
           <div className="wrap">
             {partners.length === 0 && <p>{t("Our partners will appear here soon.")}</p>}
-            <ul className="allies">
+            <ul className="allies" data-no-t>
               {partners.map((p, i) => {
                 const href = safeHref(p.link);
                 const inner = (
